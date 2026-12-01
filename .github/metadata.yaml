@@ -1,0 +1,11 @@
+# .github/metadata.yaml
+# Triaged by AI-assisted bulk pass (2026-04-29).
+description: "Type-safe, policy-free wrappers around Windows kernel syscalls for Swift."
+topics:
+  - compositions
+  - windows
+homepage: "https://rule.codes"
+readme:
+  family: E
+platforms: windows
+layer: compositions
