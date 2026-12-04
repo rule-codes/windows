@@ -1,5 +1,5 @@
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
     public import Windows_32_Kernel_File
 
     extension Windows.Kernel {

@@ -1,6 +1,6 @@
 #if os(Windows)
     public import Windows_32_Kernel_Lock
-    public import Windows_Kernel
+    public import Windows
 
     extension Windows.Kernel {
 
@@ -18,8 +18,6 @@
         public typealias Acquire = Windows.`32`.Kernel.Lock.Acquire
 
         public typealias Token = Windows.`32`.Kernel.Lock.Token
-
-        public enum Immediate: Sendable {}
     }
 
     extension Windows.Kernel.Lock {
@@ -37,17 +35,6 @@
             range: Range
         ) throws(Error) {
             try Windows.`32`.Kernel.Lock.unlock(descriptor, range: range)
-        }
-    }
-
-    extension Windows.Kernel.Lock.Immediate {
-
-        public static func lock(
-            _ descriptor: borrowing Windows.Kernel.Descriptor,
-            range: Windows.Kernel.Lock.Range,
-            kind: Windows.Kernel.Lock.Kind
-        ) throws(Windows.Kernel.Lock.Error) {
-            try Windows.`32`.Kernel.Lock.Immediate.lock(descriptor, range: range, kind: kind)
         }
     }
 

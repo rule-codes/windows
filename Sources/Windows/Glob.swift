@@ -102,8 +102,8 @@
             _ segments: [Segment],
             segmentIndex: Int,
             currentPath: Swift.String,
-            options: Options,
             depth: Int = 0,
+            options: Options,
             body: (Swift.String) -> Void
         ) throws(Error) {
             if let maxDepth = options.maxDepth, depth > maxDepth {
@@ -123,8 +123,8 @@
                         segments,
                         segmentIndex: segmentIndex + 1,
                         currentPath: nextPath,
-                        options: options,
                         depth: depth,
+                        options: options,
                         body: body
                     )
                 }
@@ -138,8 +138,8 @@
                             segments,
                             segmentIndex: segmentIndex + 1,
                             currentPath: nextPath,
-                            options: options,
                             depth: depth,
+                            options: options,
                             body: body
                         )
                     }
@@ -151,8 +151,8 @@
                     segments,
                     segmentIndex: segmentIndex + 1,
                     currentPath: currentPath,
-                    options: options,
                     depth: depth,
+                    options: options,
                     body: body
                 )
 
@@ -164,15 +164,15 @@
                         isReparsePoint: entry.isReparsePoint,
                         followSymlinks: options.followSymlinks
                     ) {
-                        if shouldSkipDotfile(entry.name, options: options, forDoubleStar: true) {
+                        if shouldSkipDotfile(entry.name, forDoubleStar: true, options: options) {
                             continue
                         }
                         try matchSegments(
                             segments,
                             segmentIndex: segmentIndex,
                             currentPath: nextPath,
-                            options: options,
                             depth: depth + 1,
+                            options: options,
                             body: body
                         )
                     }
@@ -206,6 +206,8 @@
                     }
                 }
             }
+            // swift-linter:disable:next string utf8 scanning
+            // REASON: a glob's `?` and `[...]` match one Unicode scalar, and `Glob.Scalar.Class` tests a `Unicode.Scalar`.
             let scalars = Array(name.unicodeScalars)
             return matchAtomsRecursive(
                 atoms,
@@ -230,6 +232,8 @@
             switch atom {
             case .literal(let bytes):
                 let literalString = Swift.String(decoding: bytes, as: UTF8.self)
+                // swift-linter:disable:next string utf8 scanning
+                // REASON: the literal is compared with the name scalar by scalar, as `?` and `[...]` count scalars.
                 let literalScalars = Array(literalString.unicodeScalars)
                 for (i, literal) in literalScalars.enumerated() {
                     let idx = scalarIndex + i
@@ -261,18 +265,15 @@
                 )
 
             case .star:
-                for i in scalarIndex...scalars.count {
-                    if matchAtomsRecursive(
+                return (scalarIndex...scalars.count).contains { split in
+                    matchAtomsRecursive(
                         atoms,
                         atomIndex: atomIndex + 1,
                         scalars: scalars,
-                        scalarIndex: i,
+                        scalarIndex: split,
                         options: options
-                    ) {
-                        return true
-                    }
+                    )
                 }
-                return false
 
             case .scalar(let scalarClass):
                 guard scalarIndex < scalars.count else { return false }
@@ -301,8 +302,8 @@
 
         private static func shouldSkipDotfile(
             _ name: Swift.String,
-            options: Options,
-            forDoubleStar: Bool
+            forDoubleStar: Bool,
+            options: Options
         ) -> Bool {
             guard name.hasPrefix(".") && name != "." && name != ".." else {
                 return false

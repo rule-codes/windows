@@ -1,6 +1,6 @@
 #if os(Windows)
-    public import Windows_Kernel
-    @_exported public import Windows_32_Kernel
+    public import Windows
+    public import Windows_32_Kernel
 
     extension Windows.Kernel {
 
@@ -23,7 +23,7 @@
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
     public import Windows_32_Kernel
 
     extension Windows.Kernel.Thread {

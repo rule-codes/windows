@@ -1,6 +1,6 @@
 # windows
 
-Use this package when your code runs on Windows and calls the kernel directly: files, handles, sockets, locks, threads, processes and directory matching. Start from `Kernel`, which is `Windows.Kernel`. Each area is also its own product, so you can depend on one, such as `Windows Kernel Socket`. For code that must also build on other systems, use swift-kernel. For the Win32 declarations alone, use swift-windows-32.
+Use this package when your code runs on Windows and calls the kernel directly: files, handles, sockets, locks, threads, processes and directory matching. Start from `Windows.Kernel`, in the product `Windows`, which also re-exports the clock. Each other area is its own product, so you can depend on one, such as `Windows Kernel Socket`. For code that must also build on other systems, use swift-kernel. For the Win32 declarations alone, use swift-windows-32.
 
 ## Laws
 
@@ -10,5 +10,6 @@ Use this package when your code runs on Windows and calls the kernel directly: f
 - Case-insensitive matching folds only the ASCII letters A to Z.
 - With several include patterns a path is returned once, and an exclude pattern removes every path it matches. With `deterministic` ordering the results are sorted. Otherwise their order is unspecified.
 - With the `skip` error policy, a directory that can't be listed counts as empty and matching goes on.
+- `Windows.Kernel.Socket.send(_:from:to:flags:)` returns the count of bytes sent as a `Cardinal`. `Windows.Kernel.Socket.Name.local(_:)` and `.peer(_:)` give the two ends of a socket.
 - `Windows.Kernel.Thread.sleep(_:)` rounds the duration down to whole milliseconds.
 - `Random.fill(_:)` fills the buffer from the system generator, BCryptGenRandom.

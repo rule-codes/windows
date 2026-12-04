@@ -1,7 +1,7 @@
 #if os(Windows)
     public import Standard_Library_Extensions_Span
-    public import Windows_Kernel
-    @_exported public import Windows_32_Kernel_Socket
+    public import Windows
+    public import Windows_32_Kernel_Socket
 
     extension Windows.Kernel {
 
@@ -16,7 +16,7 @@
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
 
     extension Windows.Kernel.Socket {
 
@@ -29,7 +29,7 @@
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
 
     extension Windows.Kernel.Socket {
 
@@ -38,7 +38,7 @@
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
 
     extension Windows.Kernel.Socket {
 
@@ -52,7 +52,7 @@
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
 
     extension Windows.Kernel.Socket {
 
@@ -61,7 +61,7 @@
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
 
     extension Windows.Kernel.Socket {
 
@@ -70,7 +70,7 @@
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
 
     extension Windows.Kernel.Socket {
 
@@ -79,26 +79,28 @@
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
 
     extension Windows.Kernel.Socket {
 
+        @available(*, deprecated, renamed: "Name.local(_:)")
         public static func localAddress(
             _ socket: borrowing Descriptor
         ) throws(Error) -> Address.Storage {
-            try Windows.`32`.Kernel.Socket.localAddress(socket)
+            try Name.local(socket)
         }
 
+        @available(*, deprecated, renamed: "Name.peer(_:)")
         public static func peerAddress(
             _ socket: borrowing Descriptor
         ) throws(Error) -> Address.Storage {
-            try Windows.`32`.Kernel.Socket.peerAddress(socket)
+            try Name.peer(socket)
         }
     }
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
 
     extension Windows.Kernel.Socket {
 
@@ -107,7 +109,7 @@
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
 
     extension Windows.Kernel.Socket {
 
@@ -116,7 +118,7 @@
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
 
     extension Windows.Kernel.Socket {
 
@@ -131,7 +133,7 @@
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
 
     extension Windows.Kernel.Socket {
 
@@ -140,10 +142,24 @@
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Cardinal
+    public import Windows
 
     extension Windows.Kernel.Socket {
 
+        /// Sends the bytes of `span` to `address` and returns the count of bytes sent.
+        public static func send(
+            _ socket: borrowing Descriptor,
+            from span: Swift.Span<UInt8>,
+            to address: Address.Storage,
+            flags: SendOptions = .none
+        ) throws(Error) -> Cardinal {
+            let count = try Windows.`32`.Kernel.Socket.send(socket, from: span, to: address, flags: flags)
+            return Cardinal(UInt(clamping: count))
+        }
+
+        @_disfavoredOverload
+        @available(*, deprecated, message: "send(_:from:to:flags:) returns the count as a Cardinal")
         public static func send(
             _ socket: borrowing Descriptor,
             from span: Swift.Span<UInt8>,
@@ -156,7 +172,7 @@
 #endif
 
 #if os(Windows)
-    public import Windows_Kernel
+    public import Windows
 
     extension Windows.Kernel.Socket {
 
