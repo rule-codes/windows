@@ -4,7 +4,7 @@
 
     extension Windows.Kernel {
 
-        public typealias Pipe = Windows.`32`.Kernel.Pipe
+        public typealias Pipe = Microsoft.Windows.`32`.Kernel.Pipe
     }
 
 #endif

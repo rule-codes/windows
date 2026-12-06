@@ -335,9 +335,9 @@
         ) throws(Error) -> [DirectoryEntry] {
             let searchPath = windowsPath(path) + "\\*"
 
-            let opened: Windows.`32`.Kernel.File.Find.First
-            do throws(Windows.`32`.Kernel.File.Find.Error) {
-                opened = try Windows.`32`.Kernel.File.Find.first(path: searchPath)
+            let opened: Microsoft.Windows.`32`.Kernel.File.Find.First
+            do throws(Microsoft.Windows.`32`.Kernel.File.Find.Error) {
+                opened = try Microsoft.Windows.`32`.Kernel.File.Find.first(path: searchPath)
             } catch {
                 if options.onError == .skip {
                     return []
@@ -363,7 +363,7 @@
         }
 
         private static func pathExists(_ path: Swift.String) -> Bool {
-            Windows.`32`.Kernel.File.pathExists(windowsPath(path))
+            Microsoft.Windows.`32`.Kernel.File.pathExists(windowsPath(path))
         }
 
         private static func isTraversableDirectory(
@@ -407,7 +407,7 @@
     extension Glob {
 
         private static func mapFindError(
-            _ error: Windows.`32`.Kernel.File.Find.Error,
+            _ error: Microsoft.Windows.`32`.Kernel.File.Find.Error,
             path: Swift.String
         ) -> Glob.Error {
             switch error {

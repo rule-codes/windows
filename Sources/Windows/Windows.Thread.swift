@@ -1,4 +1,4 @@
-public import Windows_32_Kernel
+public import Windows_Kernel_Descriptor
 
 extension Windows {
 

@@ -12,7 +12,7 @@
 
                 assertOwner(
                     Windows.Kernel.File.Seek.self,
-                    Windows.`32`.Kernel.File.Seek.self
+                    Microsoft.Windows.`32`.Kernel.File.Seek.self
                 )
             }
         }

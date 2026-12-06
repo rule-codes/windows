@@ -5,8 +5,8 @@ import Windows_32_Kernel
 
     extension Windows.Kernel.Close {
         public enum Error: Swift.Error, Sendable {
-            case handle(Windows.`32`.Kernel.Descriptor.Validity.Error)
-            case io(Windows.`32`.Kernel.IO.Error)
+            case handle(Microsoft.Windows.`32`.Kernel.Descriptor.Validity.Error)
+            case io(Microsoft.Windows.`32`.Kernel.IO.Error)
             case platform(Error::Error)
         }
     }
@@ -40,11 +40,11 @@ import Windows_32_Kernel
 
         @inlinable
         public init(code: Error::Error.Code) {
-            if let e = Windows.`32`.Kernel.Descriptor.Validity.Error(code: code) {
+            if let e = Microsoft.Windows.`32`.Kernel.Descriptor.Validity.Error(code: code) {
                 self = .handle(e)
                 return
             }
-            if let e = Windows.`32`.Kernel.IO.Error(code: code) {
+            if let e = Microsoft.Windows.`32`.Kernel.IO.Error(code: code) {
                 self = .io(e)
                 return
             }

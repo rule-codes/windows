@@ -43,7 +43,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
-        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main"),
+        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: ["Kernel", "Clock", "File", "StandardLibraryExtensions"]),
 
         .package(
             url: "https://github.com/rule-codes/glob",
@@ -78,7 +78,7 @@ let package = Package(
             name: "Windows Kernel Descriptor",
             dependencies: [
                 .product(name: "Microsoft Windows 32", package: "microsoft-windows-32"),
-                .product(name: "Windows 32 Kernel", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32"),
                 .product(name: "Error", package: "error"),
             ]
         ),
@@ -86,11 +86,11 @@ let package = Package(
             name: "Windows",
             dependencies: [
                 .target(name: "Windows Kernel Descriptor"),
-                .product(name: "Windows 32 Kernel", package: "microsoft-windows-32"),
-                .product(name: "Windows 32 Kernel Clock", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel Clock", package: "microsoft-windows-32"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
-                .product(name: "Windows 32 Kernel File", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
                 .product(name: "Glob", package: "glob"),
                 .product(name: "Clock", package: "clock"),
                 .product(name: "Error", package: "error"),
@@ -107,7 +107,7 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "Windows"),
                 .target(name: "Windows Kernel Descriptor"),
-                .product(name: "Windows 32 Kernel Socket", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel Socket", package: "microsoft-windows-32"),
             ]
         ),
 
@@ -115,7 +115,7 @@ let package = Package(
             name: "Windows Kernel File",
             dependencies: [
                 .target(name: "Windows"),
-                .product(name: "Windows 32 Kernel File", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
             ]
         ),
 
@@ -124,7 +124,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Windows"),
 
-                .product(name: "Windows 32 Kernel Lock", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel Lock", package: "microsoft-windows-32"),
             ]
         ),
 
@@ -132,8 +132,8 @@ let package = Package(
             name: "Windows Kernel Thread",
             dependencies: [
                 .target(name: "Windows"),
-                .product(name: "Windows 32 Kernel", package: "microsoft-windows-32"),
-                .product(name: "Windows 32 Kernel Thread", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel Thread", package: "microsoft-windows-32"),
             ]
         ),
 
@@ -141,14 +141,14 @@ let package = Package(
             name: "Windows Kernel Process",
             dependencies: [
                 .target(name: "Windows"),
-                .product(name: "Windows 32 Kernel Process", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel Process", package: "microsoft-windows-32"),
             ]
         ),
         .testTarget(
             name: "Windows Kernel File Tests",
             dependencies: [
                 .target(name: "Windows Kernel File"),
-                .product(name: "Windows 32 Kernel File", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
             ]
         ),
         .testTarget(

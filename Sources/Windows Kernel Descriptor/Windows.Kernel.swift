@@ -1,10 +1,9 @@
-public import Microsoft_Windows_32
-
 #if os(Windows)
+    public import Microsoft_Windows_32
     @_spi(Syscall) public import Windows_32_Kernel
 #endif
 
-extension Microsoft_Windows_32::Windows {
+extension Windows {
 
     public enum Kernel: Sendable {}
 }
@@ -13,7 +12,7 @@ extension Microsoft_Windows_32::Windows {
 
     extension Windows.Kernel {
 
-        public typealias Descriptor = Windows.`32`.Kernel.Descriptor
+        public typealias Descriptor = Microsoft.Windows.`32`.Kernel.Descriptor
     }
 
 #endif

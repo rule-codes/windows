@@ -14,14 +14,14 @@
         public static func local(
             _ socket: borrowing Windows.Kernel.Socket.Descriptor
         ) throws(Windows.Kernel.Socket.Error) -> Windows.Kernel.Socket.Address.Storage {
-            try Windows.`32`.Kernel.Socket.localAddress(socket)
+            try Microsoft.Windows.`32`.Kernel.Socket.localAddress(socket)
         }
 
         /// The address of the connected peer (`getpeername`).
         public static func peer(
             _ socket: borrowing Windows.Kernel.Socket.Descriptor
         ) throws(Windows.Kernel.Socket.Error) -> Windows.Kernel.Socket.Address.Storage {
-            try Windows.`32`.Kernel.Socket.peerAddress(socket)
+            try Microsoft.Windows.`32`.Kernel.Socket.peerAddress(socket)
         }
     }
 #endif

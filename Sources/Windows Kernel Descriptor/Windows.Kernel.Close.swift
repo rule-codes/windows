@@ -10,8 +10,8 @@ import Windows_32_Kernel
     extension Windows.Kernel.Close {
 
         public static func close(_ descriptor: consuming Windows.Kernel.Descriptor) throws(Error) {
-            do throws(Windows.`32`.Kernel.Close.Error) {
-                try Windows.`32`.Kernel.Close.close(descriptor)
+            do throws(Microsoft.Windows.`32`.Kernel.Close.Error) {
+                try Microsoft.Windows.`32`.Kernel.Close.close(descriptor)
             } catch {
                 switch error {
                 case .handle(let e):

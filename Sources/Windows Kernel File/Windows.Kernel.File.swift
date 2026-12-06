@@ -9,31 +9,31 @@
 
     extension Windows.Kernel.File {
 
-        public typealias Attributes = Windows.`32`.Kernel.File.Attributes
+        public typealias Attributes = Microsoft.Windows.`32`.Kernel.File.Attributes
 
-        public typealias Chown = Windows.`32`.Kernel.File.Chown
+        public typealias Chown = Microsoft.Windows.`32`.Kernel.File.Chown
 
-        public typealias Delete = Windows.`32`.Kernel.File.Delete
+        public typealias Delete = Microsoft.Windows.`32`.Kernel.File.Delete
 
-        public typealias Flush = Windows.`32`.Kernel.File.Flush
+        public typealias Flush = Microsoft.Windows.`32`.Kernel.File.Flush
 
-        public typealias Handle = Windows.`32`.Kernel.File.Handle
+        public typealias Handle = Microsoft.Windows.`32`.Kernel.File.Handle
 
-        public typealias Move = Windows.`32`.Kernel.File.Move
+        public typealias Move = Microsoft.Windows.`32`.Kernel.File.Move
 
-        public typealias Offset = Windows.`32`.Kernel.File.Offset
+        public typealias Offset = Microsoft.Windows.`32`.Kernel.File.Offset
 
-        public typealias Open = Windows.`32`.Kernel.File.Open
+        public typealias Open = Microsoft.Windows.`32`.Kernel.File.Open
 
-        public typealias Permissions = Windows.`32`.Kernel.File.Permissions
+        public typealias Permissions = Microsoft.Windows.`32`.Kernel.File.Permissions
 
-        public typealias Seek = Windows.`32`.Kernel.File.Seek
+        public typealias Seek = Microsoft.Windows.`32`.Kernel.File.Seek
 
-        public typealias Size = Windows.`32`.Kernel.File.Size
+        public typealias Size = Microsoft.Windows.`32`.Kernel.File.Size
 
-        public typealias Stats = Windows.`32`.Kernel.File.Stats
+        public typealias Stats = Microsoft.Windows.`32`.Kernel.File.Stats
 
-        public typealias Times = Windows.`32`.Kernel.File.Times
+        public typealias Times = Microsoft.Windows.`32`.Kernel.File.Times
     }
 
 #endif
