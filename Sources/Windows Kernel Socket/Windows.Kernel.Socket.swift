@@ -83,27 +83,6 @@
 
     extension Windows.Kernel.Socket {
 
-        @available(*, deprecated, renamed: "Name.local(_:)")
-        public static func localAddress(
-            _ socket: borrowing Descriptor
-        ) throws(Error) -> Address.Storage {
-            try Name.local(socket)
-        }
-
-        @available(*, deprecated, renamed: "Name.peer(_:)")
-        public static func peerAddress(
-            _ socket: borrowing Descriptor
-        ) throws(Error) -> Address.Storage {
-            try Name.peer(socket)
-        }
-    }
-#endif
-
-#if os(Windows)
-    public import Windows
-
-    extension Windows.Kernel.Socket {
-
         public typealias OptionLevel = Windows.`32`.Kernel.Socket.OptionLevel
     }
 #endif
