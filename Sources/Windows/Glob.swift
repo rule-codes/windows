@@ -106,7 +106,7 @@
             options: Options,
             body: (Swift.String) -> Void
         ) throws(Error) {
-            if let limit = options.depth, depth > limit {
+            if let limit = options.depth, depth > Int(clamping: limit) {
                 return
             }
             guard segmentIndex < segments.count else {
