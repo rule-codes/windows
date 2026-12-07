@@ -1,1 +1,1 @@
-@_exported public import Windows_32_Kernel_Process
+@_exported public import Microsoft_Windows_32_Kernel_Process

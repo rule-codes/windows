@@ -1,7 +1,7 @@
 #if os(Windows)
 
     public import Glob
-    internal import Windows_32_Kernel_File
+    internal import Microsoft_Windows_32_Kernel_File
 
     extension Glob {
 

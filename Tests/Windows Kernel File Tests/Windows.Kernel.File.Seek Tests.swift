@@ -1,6 +1,6 @@
 #if os(Windows)
     import Testing
-    import Windows_32_Kernel_File
+    import Microsoft_Windows_32_Kernel_File
     import Windows_Kernel_File
 
     enum `Windows.Kernel.File.Seek Tests` {}

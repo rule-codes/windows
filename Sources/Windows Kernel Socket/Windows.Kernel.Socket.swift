@@ -1,7 +1,7 @@
 #if os(Windows)
     public import Standard_Library_Extensions_Span
     public import Windows
-    public import Windows_32_Kernel_Socket
+    public import Microsoft_Windows_32_Kernel_Socket
 
     extension Windows.Kernel {
 

@@ -1,6 +1,6 @@
 #if os(Windows)
     public import Windows
-    public import Windows_32_Kernel_Process
+    public import Microsoft_Windows_32_Kernel_Process
 
     extension Windows.Kernel {
 

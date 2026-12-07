@@ -1,6 +1,6 @@
 #if os(Windows)
     public import Windows
-    public import Windows_32_Kernel_Socket
+    public import Microsoft_Windows_32_Kernel_Socket
 
     extension Windows.Kernel.Socket {
 

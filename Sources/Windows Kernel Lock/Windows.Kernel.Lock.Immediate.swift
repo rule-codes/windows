@@ -1,5 +1,5 @@
 #if os(Windows)
-    public import Windows_32_Kernel_Lock
+    public import Microsoft_Windows_32_Kernel_Lock
     public import Windows
 
     extension Windows.Kernel.Lock {

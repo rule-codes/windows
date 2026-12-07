@@ -1,1 +1,1 @@
-@_exported public import Windows_32_Kernel_Socket
+@_exported public import Microsoft_Windows_32_Kernel_Socket

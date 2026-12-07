@@ -1,2 +1,2 @@
-@_exported public import Windows_32_Kernel
-@_exported public import Windows_32_Kernel_Thread
+@_exported public import Microsoft_Windows_32_Kernel
+@_exported public import Microsoft_Windows_32_Kernel_Thread

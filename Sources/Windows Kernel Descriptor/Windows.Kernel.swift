@@ -1,6 +1,6 @@
 #if os(Windows)
     public import Microsoft_Windows_32
-    @_spi(Syscall) public import Windows_32_Kernel
+    @_spi(Syscall) public import Microsoft_Windows_32_Kernel
 #endif
 
 extension Windows {
