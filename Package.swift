@@ -43,7 +43,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
-        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: ["Kernel", "Clock", "File", "StandardLibraryExtensions"]),
+        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: ["Kernel", "Clock", "File", "Environment", "System", "StandardLibraryExtensions"]),
 
         .package(
             url: "https://github.com/rule-codes/glob",
@@ -88,6 +88,8 @@ let package = Package(
                 .target(name: "Windows Kernel Descriptor"),
                 .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32"),
                 .product(name: "Microsoft Windows 32 Kernel Clock", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel Environment", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel System", package: "microsoft-windows-32"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
