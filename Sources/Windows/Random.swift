@@ -1,4 +1,8 @@
 #if os(Windows)
+    internal import Microsoft_Windows_32_Kernel_System
+#endif
+
+#if os(Windows)
 
     extension Random {
 
