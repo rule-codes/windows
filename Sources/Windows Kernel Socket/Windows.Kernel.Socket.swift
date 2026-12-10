@@ -105,7 +105,7 @@
             _ socket: borrowing Descriptor,
             into span: inout Span<UInt8>.Mutable,
             flags: ReceiveOptions = .none
-        ) throws(Error) -> (count: Int, address: Address.Storage) {
+        ) throws(Error) -> (count: Cardinal, address: Address.Storage) {
             try Microsoft.Windows.`32`.Kernel.Socket.receive(socket, into: &span, flags: flags)
         }
     }
@@ -126,7 +126,6 @@
 
     extension Windows.Kernel.Socket {
 
-        /// Sends the bytes of `span` to `address` and returns the count of bytes sent.
         public static func send(
             _ socket: borrowing Descriptor,
             from span: Swift.Span<UInt8>,
