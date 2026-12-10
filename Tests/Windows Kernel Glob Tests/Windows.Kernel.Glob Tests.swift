@@ -118,9 +118,14 @@
             }
 
             let posixPath = testDir.replacing("\\", with: "/")
+            var thrown: (any Swift.Error)?
             do throws(Path.String.Error<Glob.Error>) {
                 try Path.String.Scope()(posixPath) { (dir: borrowing Path.Borrowed) throws(Glob.Error) in
-                    try body(dir, posixPath)
+                    do {
+                        try body(dir, posixPath)
+                    } catch {
+                        thrown = error
+                    }
                 }
             } catch {
                 switch error {
@@ -130,6 +135,9 @@
                 case .conversion:
                     throw Glob.Error.io(path: posixPath, category: .other)
                 }
+            }
+            if let thrown {
+                throw thrown
             }
         }
 
@@ -367,8 +375,8 @@
 
                 let upperPath = dirString + "/FILE.TXT"
                 let winPath = upperPath.replacing("/", with: "\\")
-                let handle = withWideString(winPath) { wpath in
-                    CreateFileW(
+                let handle = unsafe withWideString(winPath) { wpath in
+                    unsafe CreateFileW(
                         wpath,
                         DWORD(GENERIC_WRITE),
                         0,
@@ -378,8 +386,8 @@
                         nil
                     )
                 }
-                if handle != INVALID_HANDLE_VALUE {
-                    CloseHandle(handle)
+                if unsafe handle != INVALID_HANDLE_VALUE {
+                    unsafe CloseHandle(handle)
                 }
 
                 let pattern = try Glob.Pattern("*.txt")
