@@ -1,0 +1,63 @@
+name: windows-build
+
+# Scratch: builds the Windows file-system stack on Windows, each package at its main. This branch is deleted when
+# the work is done.
+
+on:
+  push:
+    branches:
+      - claude/gallant-bardeen-xq7fmh
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.package }}
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [microsoft-windows-32, windows, kernel, file-system]
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: SwiftyLab/setup-swift@38f54a76b70d989321de9dc7c840618c08cf56e9 # v1.14.0
+        with:
+          swift-version: "6.4"
+          cache-snapshot: false
+      - name: Build each target
+        run: |
+          git config --global core.longpaths true
+          git clone --quiet --depth 1 "https://github.com/rule-codes/${{ matrix.package }}" C:/p
+          cd C:/p
+          git log --oneline -1
+          traits=""
+          if [ "${{ matrix.package }}" = "microsoft-windows-32" ]; then traits="--enable-all-traits"; fi
+          swift package resolve || swift package resolve
+          swift package describe --type json > C:/describe.json || true
+          targets=$(jq -r '.targets[] | select(.type == "library" or .type == "test") | .name' C:/describe.json | tr -d '\r')
+          : > C:/errors.txt
+          while IFS= read -r target; do
+            [ -n "$target" ] || continue
+            echo "::group::$target"
+            if swift build --build-system native --scratch-path C:/b $traits --target "$target" > C:/log.txt 2>&1; then
+              echo "OK $target" | tee -a C:/summary.txt
+            else
+              echo "FAILED $target" | tee -a C:/summary.txt
+              grep -E "error:" C:/log.txt | sed 's|\\|/|g' | sort -u >> C:/errors.txt || true
+              tail -n 15 C:/log.txt
+            fi
+            echo "::endgroup::"
+          done <<< "$targets"
+          echo "===== SUMMARY"
+          cat C:/summary.txt
+          echo "===== ERRORS"
+          sort -u C:/errors.txt | head -n 600
+          ! grep -q FAILED C:/summary.txt
