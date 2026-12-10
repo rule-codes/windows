@@ -1,39 +1,38 @@
 #if os(Windows)
-    public import Windows
-    public import Microsoft_Windows_32_Kernel_File
 
-    extension Windows.Kernel {
+    extension Windows.Kernel.File {
 
-        public enum File: Sendable {}
+        public typealias Delta = Microsoft.Windows.`32`.Kernel.File.Delta
     }
 
     extension Windows.Kernel.File {
 
-        public typealias Attributes = Microsoft.Windows.`32`.Kernel.File.Attributes
+        public typealias Descriptor = Microsoft.Windows.`32`.Kernel.Descriptor
+    }
 
-        public typealias Chown = Microsoft.Windows.`32`.Kernel.File.Chown
-
-        public typealias Delete = Microsoft.Windows.`32`.Kernel.File.Delete
-
-        public typealias Flush = Microsoft.Windows.`32`.Kernel.File.Flush
-
-        public typealias Handle = Microsoft.Windows.`32`.Kernel.File.Handle
-
-        public typealias Move = Microsoft.Windows.`32`.Kernel.File.Move
+    extension Windows.Kernel.File {
 
         public typealias Offset = Microsoft.Windows.`32`.Kernel.File.Offset
+    }
 
-        public typealias Open = Microsoft.Windows.`32`.Kernel.File.Open
+    extension Windows.Kernel.File {
 
         public typealias Permissions = Microsoft.Windows.`32`.Kernel.File.Permissions
+    }
 
-        public typealias Seek = Microsoft.Windows.`32`.Kernel.File.Seek
+    extension Windows.Kernel.File {
 
         public typealias Size = Microsoft.Windows.`32`.Kernel.File.Size
+    }
+
+    extension Windows.Kernel.File {
 
         public typealias Stats = Microsoft.Windows.`32`.Kernel.File.Stats
+    }
 
-        public typealias Times = Microsoft.Windows.`32`.Kernel.File.Times
+    extension Windows.Kernel.File {
+
+        public typealias System = Microsoft.Windows.`32`.Kernel.File.System
     }
 
 #endif

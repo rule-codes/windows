@@ -12,47 +12,33 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(
-            name: "Windows",
-            targets: ["Windows"]
-        ),
-        .library(
-            name: "Windows Kernel Descriptor",
-            targets: ["Windows Kernel Descriptor"]
-        ),
-        .library(
-            name: "Windows Kernel Socket",
-            targets: ["Windows Kernel Socket"]
-        ),
-        .library(
-            name: "Windows Kernel File",
-            targets: ["Windows Kernel File"]
-        ),
-        .library(
-            name: "Windows Kernel Lock",
-            targets: ["Windows Kernel Lock"]
-        ),
-        .library(
-            name: "Windows Kernel Thread",
-            targets: ["Windows Kernel Thread"]
-        ),
-        .library(
-            name: "Windows Kernel Process",
-            targets: ["Windows Kernel Process"]
-        ),
+        .library(name: "Windows", targets: ["Windows"]),
+        .library(name: "Windows Kernel Descriptor", targets: ["Windows Kernel Descriptor"]),
+        .library(name: "Windows Kernel File", targets: ["Windows Kernel File"]),
+        .library(name: "Windows Kernel Directory", targets: ["Windows Kernel Directory"]),
+        .library(name: "Windows Kernel Lock", targets: ["Windows Kernel Lock"]),
+        .library(name: "Windows Kernel Socket", targets: ["Windows Kernel Socket"]),
+        .library(name: "Windows Kernel Process", targets: ["Windows Kernel Process"]),
+        .library(name: "Windows Kernel Thread", targets: ["Windows Kernel Thread"]),
+        .library(name: "Windows Kernel Environment", targets: ["Windows Kernel Environment"]),
+        .library(name: "Windows Kernel System", targets: ["Windows Kernel System"]),
+        .library(name: "Windows Kernel Glob", targets: ["Windows Kernel Glob"]),
+        .library(name: "Windows Kernel Identity", targets: ["Windows Kernel Identity"]),
+    ],
+    traits: [
+        .trait(name: "Glob", description: "Glob pattern matching over the file system (Windows Kernel Glob)")
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
-        .package(url: "https://github.com/rule-codes/microsoft-windows-32", branch: "main", traits: ["Kernel", "Clock", "File", "Environment", "System", "StandardLibraryExtensions"]),
-
+        .package(
+            url: "https://github.com/rule-codes/microsoft-windows-32",
+            branch: "main",
+            traits: ["Kernel", "Clock", "File", "Environment", "System", "StandardLibraryExtensions"]
+        ),
         .package(
             url: "https://github.com/rule-codes/glob",
             branch: "main",
             traits: ["Parser"]
-        ),
-        .package(
-            url: "https://github.com/rule-codes/memory",
-            branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(
@@ -67,38 +53,51 @@ let package = Package(
             url: "https://github.com/rule-codes/path",
             branch: "main"
         ),
-        .package(
-            url: "https://github.com/rule-codes/clock",
-            branch: "main"
-        ),
     ],
     targets: [
 
         .target(
-            name: "Windows Kernel Descriptor",
-            dependencies: [
-                .product(name: "Microsoft Windows 32", package: "microsoft-windows-32"),
-                .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32"),
-                .product(name: "Error", package: "error"),
-            ]
-        ),
-        .target(
             name: "Windows",
             dependencies: [
-                .target(name: "Windows Kernel Descriptor"),
-                .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32"),
-                .product(name: "Microsoft Windows 32 Kernel Clock", package: "microsoft-windows-32"),
-                .product(name: "Microsoft Windows 32 Kernel Environment", package: "microsoft-windows-32"),
-                .product(name: "Microsoft Windows 32 Kernel System", package: "microsoft-windows-32"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
-                .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
-                .product(name: "Glob", package: "glob"),
-                .product(name: "Clock", package: "clock"),
                 .product(name: "Error", package: "error"),
-                .product(name: "Memory", package: "memory"),
-                .product(name: "Random", package: "random"),
-                .product(name: "Path", package: "path"),
+                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
+                .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32"),
+            ]
+        ),
+
+        .target(
+            name: "Windows Kernel Descriptor",
+            dependencies: [
+                .target(name: "Windows"),
+                .product(name: "Error", package: "error"),
+                .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32"),
+            ]
+        ),
+
+        .target(
+            name: "Windows Kernel File",
+            dependencies: [
+                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
+                .target(name: "Windows"),
+                .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
+            ]
+        ),
+
+        .target(
+            name: "Windows Kernel Directory",
+            dependencies: [
+                .target(name: "Windows"),
+                .target(name: "Windows Kernel Descriptor"),
+                .product(name: "Microsoft Windows 32 Kernel Directory", package: "microsoft-windows-32"),
+            ]
+        ),
+
+        .target(
+            name: "Windows Kernel Lock",
+            dependencies: [
+                .target(name: "Windows"),
+                .target(name: "Windows Kernel Descriptor"),
+                .product(name: "Microsoft Windows 32 Kernel Lock", package: "microsoft-windows-32"),
             ]
         ),
 
@@ -114,19 +113,10 @@ let package = Package(
         ),
 
         .target(
-            name: "Windows Kernel File",
+            name: "Windows Kernel Process",
             dependencies: [
                 .target(name: "Windows"),
-                .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
-            ]
-        ),
-
-        .target(
-            name: "Windows Kernel Lock",
-            dependencies: [
-                .target(name: "Windows"),
-
-                .product(name: "Microsoft Windows 32 Kernel Lock", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel Process", package: "microsoft-windows-32"),
             ]
         ),
 
@@ -140,12 +130,40 @@ let package = Package(
         ),
 
         .target(
-            name: "Windows Kernel Process",
+            name: "Windows Kernel Environment",
             dependencies: [
                 .target(name: "Windows"),
-                .product(name: "Microsoft Windows 32 Kernel Process", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel Environment", package: "microsoft-windows-32"),
             ]
         ),
+
+        .target(
+            name: "Windows Kernel System",
+            dependencies: [
+                .target(name: "Windows"),
+                .product(name: "Random", package: "random"),
+                .product(name: "Microsoft Windows 32 Kernel System", package: "microsoft-windows-32"),
+            ]
+        ),
+
+        .target(
+            name: "Windows Kernel Glob",
+            dependencies: [
+                .target(name: "Windows"),
+                .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
+                .product(name: "Glob", package: "glob"),
+                .product(name: "Path", package: "path"),
+            ]
+        ),
+
+        .target(
+            name: "Windows Kernel Identity",
+            dependencies: [
+                .target(name: "Windows"),
+                .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32"),
+            ]
+        ),
+
         .testTarget(
             name: "Windows Kernel File Tests",
             dependencies: [
@@ -153,13 +171,12 @@ let package = Package(
                 .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
             ]
         ),
+
         .testTarget(
-            name: "Windows Tests",
+            name: "Windows Kernel Glob Tests",
             dependencies: [
-                .target(name: "Windows"),
-
+                .target(name: "Windows Kernel Glob"),
                 .product(name: "Glob", package: "glob"),
-
                 .product(name: "Path", package: "path"),
             ]
         ),

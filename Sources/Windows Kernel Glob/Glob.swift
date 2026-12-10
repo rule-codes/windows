@@ -1,6 +1,7 @@
-#if os(Windows)
+#if Glob && os(Windows)
 
     public import Glob
+    public import Path
     internal import Microsoft_Windows_32_Kernel_File
 
     extension Glob {

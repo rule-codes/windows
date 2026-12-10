@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Glob && os(Windows)
 
     import WinSDK
     import Testing
@@ -7,7 +7,7 @@
 
     import Path
 
-    @testable import Windows
+    @testable import Windows_Kernel_Glob
 
     extension Glob {
         enum Test {
@@ -25,20 +25,20 @@
         var utf16 = Array(string.utf16)
         utf16.append(0)
         return utf16.withUnsafeBufferPointer { buffer in
-            buffer.baseAddress!.withMemoryRebound(to: WCHAR.self, capacity: buffer.count) {
+            unsafe buffer.baseAddress!.withMemoryRebound(to: WCHAR.self, capacity: buffer.count) {
                 wcharPtr in
-                body(wcharPtr)
+                unsafe body(wcharPtr)
             }
         }
     }
 
     private func stringFromWideChars(_ buffer: UnsafePointer<WCHAR>, maxLength: Int) -> String {
         var length = 0
-        while length < maxLength && buffer[length] != 0 {
+        while unsafe length < maxLength && buffer[length] != 0 {
             length += 1
         }
-        let wcharBuffer = UnsafeBufferPointer(start: buffer, count: length)
-        return String(decoding: wcharBuffer, as: UTF16.self)
+        let wcharBuffer = unsafe UnsafeBufferPointer(start: buffer, count: length)
+        return unsafe String(decoding: wcharBuffer, as: UTF16.self)
     }
 
     private func removeDirectoryRecursively(_ path: String) {
@@ -46,17 +46,17 @@
         let searchPath = winPath + "\\*"
         var findData = WIN32_FIND_DATAW()
 
-        let handle = withWideString(searchPath) { wpath in
-            FindFirstFileW(wpath, &findData)
+        let handle = unsafe withWideString(searchPath) { wpath in
+            unsafe FindFirstFileW(wpath, &findData)
         }
 
-        guard handle != INVALID_HANDLE_VALUE else { return }
-        defer { FindClose(handle) }
+        guard unsafe handle != INVALID_HANDLE_VALUE else { return }
+        defer { unsafe FindClose(handle) }
 
         repeat {
             let name = withUnsafePointer(to: &findData.cFileName) { ptr in
-                ptr.withMemoryRebound(to: WCHAR.self, capacity: 260) { wcharPtr in
-                    stringFromWideChars(wcharPtr, maxLength: 260)
+                unsafe ptr.withMemoryRebound(to: WCHAR.self, capacity: 260) { wcharPtr in
+                    unsafe stringFromWideChars(wcharPtr, maxLength: 260)
                 }
             }
 
@@ -68,14 +68,14 @@
             if isDirectory {
                 removeDirectoryRecursively(fullPath)
             } else {
-                withWideString(fullPath) { wpath in
-                    _ = DeleteFileW(wpath)
+                unsafe withWideString(fullPath) { wpath in
+                    _ = unsafe DeleteFileW(wpath)
                 }
             }
-        } while FindNextFileW(handle, &findData)
+        } while unsafe FindNextFileW(handle, &findData)
 
-        withWideString(winPath) { wpath in
-            _ = RemoveDirectoryW(wpath)
+        unsafe withWideString(winPath) { wpath in
+            _ = unsafe RemoveDirectoryW(wpath)
         }
     }
 
@@ -90,15 +90,15 @@
     extension Glob.Test {
 
         static func withTemporaryDirectory(
-            _ body: (borrowing Path.Borrowed, _ string: Swift.String) throws(Glob.Error) -> Void
-        ) throws(Glob.Error) {
+            _ body: (borrowing Path.Borrowed, _ string: Swift.String) throws -> Void
+        ) throws {
 
             var tempPathBuffer = [WCHAR](repeating: 0, count: Int(MAX_PATH) + 1)
-            let tempPathLen = GetTempPathW(DWORD(tempPathBuffer.count), &tempPathBuffer)
+            let tempPathLen = unsafe GetTempPathW(DWORD(tempPathBuffer.count), &tempPathBuffer)
             guard tempPathLen > 0 else {
                 throw Glob.Error.io(path: "temp", category: .other)
             }
-            let tempPath = stringFromWideChars(tempPathBuffer, maxLength: Int(tempPathLen))
+            let tempPath = unsafe stringFromWideChars(tempPathBuffer, maxLength: Int(tempPathLen))
 
             let pid = GetCurrentProcessId()
             let ticks = GetTickCount64()
@@ -106,8 +106,8 @@
             let testDir = tempPath + "glob-test-\(pid)-\(ticks)-\(unique)"
             let winTestDir = testDir.replacing("/", with: "\\")
 
-            let created = withWideString(winTestDir) { wpath in
-                CreateDirectoryW(wpath, nil)
+            let created = unsafe withWideString(winTestDir) { wpath in
+                unsafe CreateDirectoryW(wpath, nil)
             }
             guard created else {
                 throw Glob.Error.io(path: testDir, category: .other)
@@ -152,12 +152,12 @@
                 let winPath = fullPath.replacing("/", with: "\\")
                 let dirPath = parentDirectory(of: fullPath).replacing("/", with: "\\")
 
-                withWideString(dirPath) { wpath in
-                    _ = CreateDirectoryW(wpath, nil)
+                unsafe withWideString(dirPath) { wpath in
+                    _ = unsafe CreateDirectoryW(wpath, nil)
                 }
 
-                let handle = withWideString(winPath) { wpath in
-                    CreateFileW(
+                let handle = unsafe withWideString(winPath) { wpath in
+                    unsafe CreateFileW(
                         wpath,
                         DWORD(GENERIC_WRITE),
                         0,
@@ -167,8 +167,8 @@
                         nil
                     )
                 }
-                if handle != INVALID_HANDLE_VALUE {
-                    CloseHandle(handle)
+                if unsafe handle != INVALID_HANDLE_VALUE {
+                    unsafe CloseHandle(handle)
                 }
             }
         }
