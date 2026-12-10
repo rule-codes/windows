@@ -39,7 +39,7 @@ jobs:
           cd C:/p
           git log --oneline -1
           traits=""
-          if [ "${{ matrix.package }}" = "microsoft-windows-32" ]; then traits="--enable-all-traits"; fi
+          case "${{ matrix.package }}" in microsoft-windows-32|windows) traits="--enable-all-traits" ;; esac
           swift package resolve || swift package resolve
           swift package describe --type json > C:/describe.json || true
           targets=$(jq -r '.targets[] | select(.type == "library" or .type == "test") | .name' C:/describe.json | tr -d '\r')
