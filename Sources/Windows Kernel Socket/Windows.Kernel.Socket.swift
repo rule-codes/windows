@@ -133,8 +133,7 @@
             to address: Address.Storage,
             flags: SendOptions = .none
         ) throws(Error) -> Cardinal {
-            let count = try Microsoft.Windows.`32`.Kernel.Socket.send(socket, from: span, to: address, flags: flags)
-            return Cardinal(UInt(clamping: count))
+            try Microsoft.Windows.`32`.Kernel.Socket.send(socket, from: span, to: address, flags: flags)
         }
 
         @_disfavoredOverload
@@ -145,7 +144,8 @@
             to address: Address.Storage,
             flags: SendOptions = .none
         ) throws(Error) -> Int {
-            try Microsoft.Windows.`32`.Kernel.Socket.send(socket, from: span, to: address, flags: flags)
+            let count = try Microsoft.Windows.`32`.Kernel.Socket.send(socket, from: span, to: address, flags: flags)
+            return Int(count.rawValue)
         }
     }
 #endif
