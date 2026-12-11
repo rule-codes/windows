@@ -2,6 +2,7 @@
 
     public import Glob
     public import Path
+    public import String
     internal import Microsoft_Windows_32_Kernel_File
 
     extension Glob {

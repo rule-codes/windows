@@ -30,6 +30,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
+        .package(url: "https://github.com/rule-codes/string", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/microsoft-windows-32",
             branch: "main",
@@ -149,6 +150,7 @@ let package = Package(
         .target(
             name: "Windows Kernel Glob",
             dependencies: [
+                .product(name: "String", package: "string"),
                 .target(name: "Windows"),
                 .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
                 .product(name: "Glob", package: "glob"),
