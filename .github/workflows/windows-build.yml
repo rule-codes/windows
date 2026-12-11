@@ -52,6 +52,7 @@ jobs:
             else
               echo "FAILED $target" | tee -a C:/summary.txt
               sed 's|\\|/|g' C:/log.txt | grep -E "^[A-Za-z]:/.*error:" | sort -u >> C:/errors.txt || true
+              grep -n -B2 -A12 "error" C:/log.txt | head -n 400 || true
               tail -n 15 C:/log.txt
             fi
             echo "::endgroup::"
