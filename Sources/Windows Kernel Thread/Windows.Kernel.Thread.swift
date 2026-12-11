@@ -4,7 +4,7 @@
 
     extension Windows.Kernel {
 
-        public enum Thread: Sendable {}
+        @frozen public enum Thread: Sendable {}
     }
 
     extension Windows.Kernel.Thread {
@@ -28,9 +28,8 @@
 
     extension Windows.Kernel.Thread {
 
-        /// Suspends the calling thread for the duration, rounded down to milliseconds.
         @inlinable
-        public static func sleep(_ duration: Duration) {
+        public static func sleep(_ duration: Swift.Duration) {
             Microsoft.Windows.`32`.Kernel.Thread.sleep(duration)
         }
     }

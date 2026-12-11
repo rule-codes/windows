@@ -7,12 +7,16 @@
 
     extension `Windows.Kernel.File.Seek Tests` {
         @Suite struct `Windows Kernel File Tests` {
-            @Test func `Seek has its L2 owner type`() {
-                func assertOwner<T>(_ facade: T.Type, _ owner: T.Type) {}
+            @Test func `Seek names the Win32 error and origin`() {
+                func assertSame<T>(_ facade: T.Type, _ owner: T.Type) {}
 
-                assertOwner(
-                    Windows.Kernel.File.Seek.self,
-                    Microsoft.Windows.`32`.Kernel.File.Seek.self
+                assertSame(
+                    Windows.Kernel.File.Seek.Error.self,
+                    Microsoft.Windows.`32`.Kernel.File.Seek.Error.self
+                )
+                assertSame(
+                    Windows.Kernel.File.Seek.Whence.self,
+                    Microsoft.Windows.`32`.Kernel.File.Seek.Whence.self
                 )
             }
         }
