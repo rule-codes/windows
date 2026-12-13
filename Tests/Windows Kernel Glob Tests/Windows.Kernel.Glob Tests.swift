@@ -89,14 +89,19 @@
 
     extension Glob.Test {
 
-        static func withTemporaryDirectory(
-            _ body: (borrowing Path.Borrowed, _ string: Swift.String) throws -> Void
-        ) throws {
+        enum Failure<Body: Swift.Error>: Swift.Error {
+            case directory(Glob.Error)
+            case body(Body)
+        }
+
+        static func withTemporaryDirectory<Body: Swift.Error>(
+            _ body: (borrowing Path.Borrowed, _ string: Swift.String) throws(Body) -> Void
+        ) throws(Failure<Body>) {
 
             var tempPathBuffer = [WCHAR](repeating: 0, count: Int(MAX_PATH) + 1)
             let tempPathLen = unsafe GetTempPathW(DWORD(tempPathBuffer.count), &tempPathBuffer)
             guard tempPathLen > 0 else {
-                throw Glob.Error.io(path: "temp", category: .other)
+                throw .directory(Glob.Error.io(path: "temp", category: .other))
             }
             let tempPath = unsafe stringFromWideChars(tempPathBuffer, maxLength: Int(tempPathLen))
 
@@ -110,7 +115,7 @@
                 unsafe CreateDirectoryW(wpath, nil)
             }
             guard created else {
-                throw Glob.Error.io(path: testDir, category: .other)
+                throw .directory(Glob.Error.io(path: testDir, category: .other))
             }
 
             defer {
@@ -118,26 +123,18 @@
             }
 
             let posixPath = testDir.replacing("\\", with: "/")
-            var thrown: (any Swift.Error)?
-            do throws(Path.String.Error<Glob.Error>) {
-                try Path.String.Scope()(posixPath) { (dir: borrowing Path.Borrowed) throws(Glob.Error) in
-                    do {
-                        try body(dir, posixPath)
-                    } catch {
-                        thrown = error
-                    }
+            do throws(Path.String.Error<Body>) {
+                try Path.String.Scope()(posixPath) { (dir: borrowing Path.Borrowed) throws(Body) in
+                    try body(dir, posixPath)
                 }
             } catch {
                 switch error {
                 case .body(let failure):
-                    throw failure
+                    throw .body(failure)
 
                 case .conversion:
-                    throw Glob.Error.io(path: posixPath, category: .other)
+                    throw .directory(Glob.Error.io(path: posixPath, category: .other))
                 }
-            }
-            if let thrown {
-                throw thrown
             }
         }
 

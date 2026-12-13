@@ -26,7 +26,9 @@ let package = Package(
         .library(name: "Windows Kernel Identity", targets: ["Windows Kernel Identity"]),
     ],
     traits: [
-        .trait(name: "Glob", description: "Glob pattern matching over the file system (Windows Kernel Glob)")
+        .trait(name: "Glob", description: "Glob pattern matching over the file system (Windows Kernel Glob)"),
+        .trait(name: "Socket", description: "Sockets, whose byte counts are a Cardinal (Windows Kernel Socket)"),
+        .trait(name: "Random", description: "Random.fill from the system generator (Windows Kernel System)"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
@@ -34,7 +36,7 @@ let package = Package(
         .package(
             url: "https://github.com/rule-codes/microsoft-windows-32",
             branch: "main",
-            traits: ["Kernel", "Clock", "File", "Environment", "System", "StandardLibraryExtensions"]
+            traits: ["Kernel", "Clock", "Directory", "File", "Environment", "System", "StandardLibraryExtensions"]
         ),
         .package(
             url: "https://github.com/rule-codes/glob",

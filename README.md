@@ -1,6 +1,6 @@
 # windows
 
-Use this package when your code runs on Windows and calls the kernel directly: files, handles, sockets, locks, threads, processes and directory matching. Start from `Windows.Kernel`, in the product `Windows`, which also re-exports the clock. Each other area is its own product, so you can depend on one, such as `Windows Kernel Socket`. For code that must also build on other systems, use kernel. For the Win32 declarations alone, use windows.
+Use this package when your code runs on Windows and calls the kernel directly: files, handles, sockets, locks, threads, processes and directory matching. Start from `Windows.Kernel`, in the product `Windows`, which also re-exports the clock. Each other area is its own product, so you can depend on one, such as `Windows Kernel Socket`. Three products are empty until you turn on their trait: `Windows Kernel Glob` needs `Glob`, `Windows Kernel Socket` needs `Socket`, and `Windows Kernel System` needs `Random`. For code that must also build on other systems, use kernel. For the Win32 declarations alone, use windows.
 
 ## Laws
 

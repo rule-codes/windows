@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Random && os(Windows)
     internal import Microsoft_Windows_32_Kernel_System
     public import Random
 

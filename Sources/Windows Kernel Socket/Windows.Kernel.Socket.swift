@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Socket && os(Windows)
     public import Standard_Library_Extensions_Span
     public import Windows
     public import Microsoft_Windows_32_Kernel_Socket
@@ -15,7 +15,7 @@
 
 #endif
 
-#if os(Windows)
+#if Socket && os(Windows)
     public import Windows
 
     extension Windows.Kernel.Socket {
@@ -28,7 +28,7 @@
     }
 #endif
 
-#if os(Windows)
+#if Socket && os(Windows)
     public import Windows
 
     extension Windows.Kernel.Socket {
@@ -37,7 +37,7 @@
     }
 #endif
 
-#if os(Windows)
+#if Socket && os(Windows)
     public import Windows
 
     extension Windows.Kernel.Socket {
@@ -51,7 +51,7 @@
     }
 #endif
 
-#if os(Windows)
+#if Socket && os(Windows)
     public import Windows
 
     extension Windows.Kernel.Socket {
@@ -60,7 +60,7 @@
     }
 #endif
 
-#if os(Windows)
+#if Socket && os(Windows)
     public import Windows
 
     extension Windows.Kernel.Socket {
@@ -69,7 +69,7 @@
     }
 #endif
 
-#if os(Windows)
+#if Socket && os(Windows)
     public import Windows
 
     extension Windows.Kernel.Socket {
@@ -78,7 +78,7 @@
     }
 #endif
 
-#if os(Windows)
+#if Socket && os(Windows)
     public import Windows
 
     extension Windows.Kernel.Socket {
@@ -87,7 +87,7 @@
     }
 #endif
 
-#if os(Windows)
+#if Socket && os(Windows)
     public import Windows
 
     extension Windows.Kernel.Socket {
@@ -96,7 +96,7 @@
     }
 #endif
 
-#if os(Windows)
+#if Socket && os(Windows)
     public import Windows
 
     extension Windows.Kernel.Socket {
@@ -111,7 +111,7 @@
     }
 #endif
 
-#if os(Windows)
+#if Socket && os(Windows)
     public import Windows
 
     extension Windows.Kernel.Socket {
@@ -120,7 +120,7 @@
     }
 #endif
 
-#if os(Windows)
+#if Socket && os(Windows)
     public import Cardinal
     public import Windows
 
@@ -149,7 +149,7 @@
     }
 #endif
 
-#if os(Windows)
+#if Socket && os(Windows)
     public import Windows
 
     extension Windows.Kernel.Socket {
