@@ -18,6 +18,10 @@
         public typealias Mutex = Microsoft.Windows.`32`.Kernel.Thread.Mutex
 
         public typealias Condition = Microsoft.Windows.`32`.Kernel.Thread.Condition
+
+        public typealias Priority = Microsoft.Windows.`32`.Kernel.Thread.Priority
+
+        public typealias Description = Microsoft.Windows.`32`.Kernel.Thread.Description
     }
 
 #endif
