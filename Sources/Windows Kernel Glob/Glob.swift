@@ -335,11 +335,19 @@
             _ path: Swift.String,
             options: Options
         ) throws(Error) -> [DirectoryEntry] {
-            let searchPath = windowsPath(path) + "\\*"
+            let directory: Path
+            do throws(Path.Error) {
+                directory = try Path(validating: windowsPath(path))
+            } catch {
+                if options.onError == .skip {
+                    return []
+                }
+                throw .notFound(path: path)
+            }
 
             let opened: Microsoft.Windows.`32`.Kernel.File.Find.First
             do throws(Microsoft.Windows.`32`.Kernel.File.Find.Error) {
-                opened = try Microsoft.Windows.`32`.Kernel.File.Find.first(path: searchPath)
+                opened = try Microsoft.Windows.`32`.Kernel.File.Find.first(in: directory)
             } catch {
                 if options.onError == .skip {
                     return []
@@ -365,7 +373,11 @@
         }
 
         private static func pathExists(_ path: Swift.String) -> Bool {
-            Microsoft.Windows.`32`.Kernel.File.pathExists(windowsPath(path))
+            do throws(Path.Error) {
+                return Microsoft.Windows.`32`.Kernel.File.exists(path: try Path(validating: windowsPath(path)))
+            } catch {
+                return false
+            }
         }
 
         private static func isTraversableDirectory(
