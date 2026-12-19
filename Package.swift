@@ -20,6 +20,7 @@ let package = Package(
         .library(name: "Windows Kernel Socket", targets: ["Windows Kernel Socket"]),
         .library(name: "Windows Kernel Process", targets: ["Windows Kernel Process"]),
         .library(name: "Windows Kernel Thread", targets: ["Windows Kernel Thread"]),
+        .library(name: "Windows Kernel Completion", targets: ["Windows Kernel Completion"]),
         .library(name: "Windows Kernel Environment", targets: ["Windows Kernel Environment"]),
         .library(name: "Windows Kernel System", targets: ["Windows Kernel System"]),
         .library(name: "Windows Kernel Glob", targets: ["Windows Kernel Glob"]),
@@ -44,6 +45,9 @@ let package = Package(
             traits: ["Parser"]
         ),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/clock", branch: "main"),
+        .package(url: "https://github.com/rule-codes/memory", branch: "main"),
+        .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/random",
             branch: "main"
@@ -82,6 +86,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .target(name: "Windows"),
+                .product(name: "Path", package: "path"),
                 .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
             ]
         ),
@@ -127,8 +132,27 @@ let package = Package(
             name: "Windows Kernel Thread",
             dependencies: [
                 .target(name: "Windows"),
+                .product(name: "Memory", package: "memory"),
                 .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32"),
                 .product(name: "Microsoft Windows 32 Kernel Thread", package: "microsoft-windows-32"),
+            ]
+        ),
+
+        .target(
+            name: "Windows Kernel Completion",
+            dependencies: [
+                .target(name: "Windows"),
+                .target(name: "Windows Kernel Descriptor"),
+                .target(name: "Windows Kernel File"),
+                .target(name: "Windows Kernel Socket"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Clock", package: "clock"),
+                .product(name: "Memory", package: "memory"),
+                .product(name: "Tagged", package: "tagged"),
+                .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel Clock", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel IO", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel Socket", package: "microsoft-windows-32"),
             ]
         ),
 
