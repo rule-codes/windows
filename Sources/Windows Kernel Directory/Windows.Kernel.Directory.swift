@@ -14,8 +14,6 @@
 
         @unsafe
         @inlinable
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the NUL-terminated UTF-16 path, as the system call takes it; the Path.Borrowed form needs no pointer.
         public static func open(
             at path: UnsafePointer<Path.Char>
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Error) -> Microsoft.Windows.`32`.Kernel.Directory.Stream {

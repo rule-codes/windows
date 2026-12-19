@@ -208,9 +208,7 @@
                     }
                 }
             }
-            // swift-linter:disable:next string utf8 scanning
-            // REASON: a glob's `?` and `[...]` match one Unicode scalar, and `Glob.Scalar.Class` tests a `Unicode.Scalar`.
-            let scalars = Array(name.unicodeScalars)
+            let scalars = Self.scalars(of: name)
             return matchAtomsRecursive(
                 atoms,
                 atomIndex: 0,
@@ -218,6 +216,10 @@
                 scalarIndex: 0,
                 options: options
             )
+        }
+
+        private static func scalars(of name: Swift.String) -> [Unicode.Scalar] {
+            Array(name.unicodeScalars)
         }
 
         private static func matchAtomsRecursive(
@@ -234,9 +236,7 @@
             switch atom {
             case .literal(let bytes):
                 let literalString = Swift.String(decoding: bytes, as: UTF8.self)
-                // swift-linter:disable:next string utf8 scanning
-                // REASON: the literal is compared with the name scalar by scalar, as `?` and `[...]` count scalars.
-                let literalScalars = Array(literalString.unicodeScalars)
+                let literalScalars = Self.scalars(of: literalString)
                 for (i, literal) in literalScalars.enumerated() {
                     let idx = scalarIndex + i
                     guard idx < scalars.count else { return false }

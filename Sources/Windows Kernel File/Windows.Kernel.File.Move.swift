@@ -22,8 +22,6 @@
 
         @unsafe
         @inlinable
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the NUL-terminated UTF-16 paths, as the system call takes them; the Path.Borrowed form needs no pointer.
         public static func move(
             from oldPath: UnsafePointer<Path.Char>,
             to newPath: UnsafePointer<Path.Char>

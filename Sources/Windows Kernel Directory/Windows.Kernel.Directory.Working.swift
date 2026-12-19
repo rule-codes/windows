@@ -13,8 +13,7 @@
     extension Windows.Kernel.Directory.Working {
 
         @inlinable
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's buffer, as the system call fills it; the closure forms below need no pointer.
+        @unsafe
         public static func current(
             into buffer: UnsafeMutableBufferPointer<Path.Char>
         ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) -> Cardinal {

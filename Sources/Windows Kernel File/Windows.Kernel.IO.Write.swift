@@ -13,8 +13,7 @@
     extension Windows.Kernel.IO.Write {
 
         @inlinable
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's raw buffer, as the system call reads it; the Span forms below need no pointer.
+        @unsafe
         public static func write(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             from buffer: UnsafeRawBufferPointer
@@ -23,8 +22,7 @@
         }
 
         @inlinable
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's raw buffer, as the system call reads it; the Span forms below need no pointer.
+        @unsafe
         public static func pwrite(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             from buffer: UnsafeRawBufferPointer,
@@ -34,8 +32,7 @@
         }
 
         @inlinable
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's raw buffer, as the system call reads it; the Span forms below need no pointer.
+        @unsafe
         public static func all(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             from buffer: UnsafeRawBufferPointer

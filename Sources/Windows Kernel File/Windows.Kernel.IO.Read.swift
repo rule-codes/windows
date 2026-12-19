@@ -13,8 +13,7 @@
     extension Windows.Kernel.IO.Read {
 
         @inlinable
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's raw buffer, as the system call fills it; the Span forms below need no pointer.
+        @unsafe
         public static func read(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer
@@ -23,8 +22,7 @@
         }
 
         @inlinable
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's raw buffer, as the system call fills it; the Span forms below need no pointer.
+        @unsafe
         public static func pread(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer,
@@ -34,8 +32,7 @@
         }
 
         @inlinable
-        // swift-linter:disable:next unsafe pointer in public signature
-        // REASON: the caller's raw buffer, as the system call fills it; the Span forms below need no pointer.
+        @unsafe
         public static func all(
             _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer
