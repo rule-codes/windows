@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Socket && os(Windows)
     public import Windows
 
     extension Windows.Kernel.Wakeup {

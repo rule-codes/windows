@@ -1,4 +1,9 @@
 #if os(Windows)
+    public import Cardinal
+    public import Memory
+    public import Ownership
+    public import Windows
+
     extension Windows.Kernel.Thread {
 
         public struct Spawn: Sendable {

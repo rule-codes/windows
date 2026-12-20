@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Socket && os(Windows)
     public import Memory
     public import Microsoft_Windows_32_Kernel_Socket
     public import Windows_Kernel_File

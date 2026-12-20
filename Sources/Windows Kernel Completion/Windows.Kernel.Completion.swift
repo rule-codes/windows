@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Socket && os(Windows)
     public import Clock
     public import Windows_Kernel_Descriptor
     public import Windows_Kernel_Socket

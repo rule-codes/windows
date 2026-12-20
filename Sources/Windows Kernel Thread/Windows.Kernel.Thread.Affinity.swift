@@ -2,7 +2,7 @@
     public import CPU
     public import Microsoft_Windows_32_Kernel_System
     public import Microsoft_Windows_32_Kernel_Thread
-    public import Windows_Kernel_Thread
+    public import Windows
 
     extension Windows.Kernel.Thread.Affinity {
 

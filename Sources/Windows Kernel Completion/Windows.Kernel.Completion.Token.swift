@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Socket && os(Windows)
     public import Tagged
 
     extension Windows.Kernel.Completion {

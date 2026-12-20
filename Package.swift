@@ -28,7 +28,7 @@ let package = Package(
     ],
     traits: [
         .trait(name: "Glob", description: "Glob pattern matching over the file system (Windows Kernel Glob)"),
-        .trait(name: "Socket", description: "Sockets, whose byte counts are a Cardinal (Windows Kernel Socket)"),
+        .trait(name: "Socket", description: "Sockets, whose byte counts are a Cardinal, and their completion port (Windows Kernel Socket, Windows Kernel Completion)"),
         .trait(name: "Random", description: "Random.fill from the system generator (Windows Kernel System)"),
     ],
     dependencies: [
@@ -37,7 +37,10 @@ let package = Package(
         .package(
             url: "https://github.com/rule-codes/microsoft-windows-32",
             branch: "main",
-            traits: ["Kernel", "Clock", "Directory", "File", "Environment", "System", "StandardLibraryExtensions"]
+            traits: [
+                "Kernel", "Clock", "Directory", "File", "Environment", "System", "StandardLibraryExtensions",
+                .trait(name: "IO", condition: .when(traits: ["Socket"])),
+            ]
         ),
         .package(
             url: "https://github.com/rule-codes/glob",
@@ -46,7 +49,9 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/clock", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cpu", branch: "main"),
         .package(url: "https://github.com/rule-codes/memory", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ownership", branch: "main"),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/random",
@@ -86,6 +91,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .target(name: "Windows"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Path", package: "path"),
                 .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
             ]
@@ -112,11 +118,11 @@ let package = Package(
         .target(
             name: "Windows Kernel Socket",
             dependencies: [
-                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
-                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions", condition: .when(traits: ["Socket"])),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Socket"])),
                 .target(name: "Windows"),
                 .target(name: "Windows Kernel Descriptor"),
-                .product(name: "Microsoft Windows 32 Kernel Socket", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel Socket", package: "microsoft-windows-32", condition: .when(traits: ["Socket"])),
             ]
         ),
 
@@ -132,8 +138,13 @@ let package = Package(
             name: "Windows Kernel Thread",
             dependencies: [
                 .target(name: "Windows"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "CPU", package: "cpu"),
                 .product(name: "Memory", package: "memory"),
+                .product(name: "Ownership", package: "ownership"),
+                .product(name: "Tagged", package: "tagged"),
                 .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32"),
+                .product(name: "Microsoft Windows 32 Kernel System", package: "microsoft-windows-32"),
                 .product(name: "Microsoft Windows 32 Kernel Thread", package: "microsoft-windows-32"),
             ]
         ),
@@ -145,14 +156,14 @@ let package = Package(
                 .target(name: "Windows Kernel Descriptor"),
                 .target(name: "Windows Kernel File"),
                 .target(name: "Windows Kernel Socket"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Clock", package: "clock"),
-                .product(name: "Memory", package: "memory"),
-                .product(name: "Tagged", package: "tagged"),
-                .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32"),
-                .product(name: "Microsoft Windows 32 Kernel Clock", package: "microsoft-windows-32"),
-                .product(name: "Microsoft Windows 32 Kernel IO", package: "microsoft-windows-32"),
-                .product(name: "Microsoft Windows 32 Kernel Socket", package: "microsoft-windows-32"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Socket"])),
+                .product(name: "Clock", package: "clock", condition: .when(traits: ["Socket"])),
+                .product(name: "Memory", package: "memory", condition: .when(traits: ["Socket"])),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Socket"])),
+                .product(name: "Microsoft Windows 32 Kernel", package: "microsoft-windows-32", condition: .when(traits: ["Socket"])),
+                .product(name: "Microsoft Windows 32 Kernel Clock", package: "microsoft-windows-32", condition: .when(traits: ["Socket"])),
+                .product(name: "Microsoft Windows 32 Kernel IO", package: "microsoft-windows-32", condition: .when(traits: ["Socket"])),
+                .product(name: "Microsoft Windows 32 Kernel Socket", package: "microsoft-windows-32", condition: .when(traits: ["Socket"])),
             ]
         ),
 
@@ -168,19 +179,19 @@ let package = Package(
             name: "Windows Kernel System",
             dependencies: [
                 .target(name: "Windows"),
-                .product(name: "Random", package: "random"),
-                .product(name: "Microsoft Windows 32 Kernel System", package: "microsoft-windows-32"),
+                .product(name: "Random", package: "random", condition: .when(traits: ["Random"])),
+                .product(name: "Microsoft Windows 32 Kernel System", package: "microsoft-windows-32", condition: .when(traits: ["Random"])),
             ]
         ),
 
         .target(
             name: "Windows Kernel Glob",
             dependencies: [
-                .product(name: "String", package: "string"),
+                .product(name: "String", package: "string", condition: .when(traits: ["Glob"])),
                 .target(name: "Windows"),
-                .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
-                .product(name: "Glob", package: "glob"),
-                .product(name: "Path", package: "path"),
+                .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32", condition: .when(traits: ["Glob"])),
+                .product(name: "Glob", package: "glob", condition: .when(traits: ["Glob"])),
+                .product(name: "Path", package: "path", condition: .when(traits: ["Glob"])),
             ]
         ),
 

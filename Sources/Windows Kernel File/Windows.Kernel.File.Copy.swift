@@ -1,4 +1,11 @@
 #if os(Windows)
+    internal import Cardinal
+    public import Path
+
+    extension Windows.Kernel.File {
+
+        public enum Copy {}
+    }
 
     extension Windows.Kernel.File.Copy {
 

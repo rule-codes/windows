@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Socket && os(Windows)
     extension Windows.Kernel.Completion.Wait {
 
         public struct End: OptionSet, Sendable, Hashable {

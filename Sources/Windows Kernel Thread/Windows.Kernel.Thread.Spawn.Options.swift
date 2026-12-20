@@ -1,6 +1,6 @@
 #if os(Windows)
 
-    public import Windows_Kernel_Thread
+    public import Windows
 
     extension Windows.Kernel.Thread.Spawn {
 

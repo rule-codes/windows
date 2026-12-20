@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Socket && os(Windows)
     extension Windows.Kernel.Completion.Event {
 
         public struct Result: Sendable, Equatable, Hashable {

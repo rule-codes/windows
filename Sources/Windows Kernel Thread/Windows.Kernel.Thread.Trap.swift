@@ -1,4 +1,6 @@
 #if os(Windows)
+    public import Windows
+
     extension Windows.Kernel.Thread {
 
         public struct Trap: Sendable {

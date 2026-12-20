@@ -1,4 +1,4 @@
-#if os(Windows)
+#if Socket && os(Windows)
     internal import Cardinal
     public import Clock
     internal import Memory
