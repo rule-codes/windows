@@ -1,6 +1,5 @@
 #if os(Windows)
-    public import Cardinal
-    public import Memory
+    internal import Memory
     public import Ownership
     public import Windows
 
