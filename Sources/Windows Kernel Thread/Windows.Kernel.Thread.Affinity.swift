@@ -1,6 +1,6 @@
 #if os(Windows)
     public import CPU
-    public import Microsoft_Windows_32_Kernel_System
+    internal import Microsoft_Windows_32_Kernel_System
     public import Microsoft_Windows_32_Kernel_Thread
     public import Windows
 

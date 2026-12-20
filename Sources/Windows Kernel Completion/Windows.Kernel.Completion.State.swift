@@ -1,6 +1,6 @@
 #if Socket && os(Windows)
     internal import Cardinal
-    public import Clock
+    internal import Clock
     internal import Memory
     internal import Tagged
     internal import Microsoft_Windows_32_Kernel
