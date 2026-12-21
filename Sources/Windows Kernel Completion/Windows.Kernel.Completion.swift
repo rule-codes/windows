@@ -1,5 +1,6 @@
 #if Socket && os(Windows)
     public import Clock
+    public import Tagged
     public import Windows_Kernel_Descriptor
     public import Windows_Kernel_Socket
 
@@ -16,6 +17,11 @@
                 self.wakeup = wakeup
             }
         }
+    }
+
+    extension Windows.Kernel.Completion {
+
+        public typealias Token = Tagged<Windows.Kernel.Completion, UInt64>
     }
 
     extension Windows.Kernel.Completion {
