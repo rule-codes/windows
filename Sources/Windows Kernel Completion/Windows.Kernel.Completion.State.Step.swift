@@ -12,6 +12,7 @@
 
         enum Step {
             case transfer
+            // SOURCE: Microsoft Win32 API, mswsock.h, AcceptEx
             case accept(Accepting)
             case connect(Socket.Overlapped.Handle)
         }

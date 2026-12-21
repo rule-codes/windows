@@ -71,8 +71,6 @@
             try state.wait(until: deadline, visitor)
         }
 
-        // swift-linter:disable:next fleet word
-        // REASON: names the socket that AcceptEx took a connection on; it is no verdict.
         public func accepted(_ token: Token) -> Windows.Kernel.Socket.Descriptor? {
             state.accepted(token)
         }

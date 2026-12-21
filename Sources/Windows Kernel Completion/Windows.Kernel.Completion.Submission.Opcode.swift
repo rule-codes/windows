@@ -22,8 +22,7 @@
                 offset: Windows.Kernel.File.Offset
             )
 
-            // swift-linter:disable:next fleet word
-            // REASON: names the accept(2) system call and AcceptEx, which take a connection; it is no verdict.
+            // SOURCE: Microsoft Win32 API, mswsock.h, AcceptEx
             case accept(family: Windows.Kernel.Socket.Family)
 
             case connect(address: Windows.Kernel.Socket.Address.Storage)
