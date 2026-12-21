@@ -1,4 +1,5 @@
 #if Socket && os(Windows)
+    public import Cardinal
     public import Clock
     public import Tagged
     public import Windows_Kernel_Descriptor
@@ -88,9 +89,9 @@
             try .port()
         }
 
-        public static func port(capacity: Int = 256) throws(Error) -> Windows.Kernel.Completion {
-            precondition(capacity > 0, "A completion has room for at least one operation")
-            let state = try State(capacity: capacity)
+        public static func port(capacity: Cardinal = 256) throws(Error) -> Windows.Kernel.Completion {
+            precondition(capacity > .zero, "A completion has room for at least one operation")
+            let state = try State(capacity: Int(clamping: capacity))
             return Windows.Kernel.Completion(
                 state: state,
                 wakeup: Windows.Kernel.Wakeup.Channel(signal: state.signal())
