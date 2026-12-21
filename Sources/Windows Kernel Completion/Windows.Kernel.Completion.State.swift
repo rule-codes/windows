@@ -12,9 +12,6 @@
 
         @safe
         package final class State {
-            typealias Port = Microsoft.Windows.`32`.Kernel.IO.Completion.Port
-            typealias Socket = Microsoft.Windows.`32`.Kernel.Socket
-
             private let port: Microsoft.Windows.`32`.Kernel.Descriptor
             private let capacity: Int
             private let overlapped: UnsafeMutablePointer<Port.Overlapped>
@@ -54,6 +51,9 @@
     }
 
     extension Windows.Kernel.Completion.State {
+
+        typealias Port = Microsoft.Windows.`32`.Kernel.IO.Completion.Port
+        typealias Socket = Microsoft.Windows.`32`.Kernel.Socket
 
         func signal() -> @Sendable () -> Void {
             unsafe Port.wakeup(port)
