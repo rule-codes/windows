@@ -214,8 +214,8 @@ let package = Package(
             name: "Windows Kernel Glob Tests",
             dependencies: [
                 .target(name: "Windows Kernel Glob"),
-                .product(name: "Glob", package: "glob"),
-                .product(name: "Path", package: "path"),
+                .product(name: "Glob", package: "glob", condition: .when(traits: ["Glob"])),
+                .product(name: "Path", package: "path", condition: .when(traits: ["Glob"])),
             ]
         ),
     ],
