@@ -14,17 +14,26 @@
             body: (Swift.String) -> Void
         ) throws(Error) {
 
-            let directoryString = unsafe Swift.String(
+            let text = unsafe Swift.String(
                 decoding: UnsafeBufferPointer(start: directory.pointer, count: directory.count),
                 as: UTF16.self
             )
+            let root: Path
+            do throws(Path.Error) {
+                root = try Path(validating: text)
+            } catch {
+                if options.onError == .skip {
+                    return
+                }
+                throw .notFound(path: text)
+            }
 
             if options.ordering == .deterministic {
                 var results: [Swift.String] = []
                 try matchSegments(
                     pattern.segments,
                     segmentIndex: 0,
-                    currentPath: directoryString,
+                    currentPath: root,
                     options: options
                 ) { results.append($0) }
                 results.sort()
@@ -35,7 +44,7 @@
                 try matchSegments(
                     pattern.segments,
                     segmentIndex: 0,
-                    currentPath: directoryString,
+                    currentPath: root,
                     options: options,
                     body: body
                 )
@@ -103,7 +112,7 @@
         private static func matchSegments(
             _ segments: [Segment],
             segmentIndex: Int,
-            currentPath: Swift.String,
+            currentPath: Path,
             depth: Int = 0,
             options: Options,
             body: (Swift.String) -> Void
@@ -112,15 +121,15 @@
                 return
             }
             guard segmentIndex < segments.count else {
-                body(posixPath(currentPath))
+                body(posix(currentPath))
                 return
             }
             let segment = segments[segmentIndex]
             switch segment {
             case .literal(let bytes):
                 let name = Swift.String(decoding: bytes, as: UTF8.self)
-                let nextPath = appendPath(currentPath, name)
-                if pathExists(nextPath) {
+                let nextPath = appending(name, to: currentPath)
+                if !bytes.contains(0), Microsoft.Windows.`32`.Kernel.File.exists(path: nextPath) {
                     try matchSegments(
                         segments,
                         segmentIndex: segmentIndex + 1,
@@ -135,7 +144,7 @@
                 let entries = try listDirectoryWithAttributes(currentPath, options: options)
                 for entry in entries {
                     if matchAtoms(atoms, against: entry.name, options: options) {
-                        let nextPath = appendPath(currentPath, entry.name)
+                        let nextPath = appending(entry.name, to: currentPath)
                         try matchSegments(
                             segments,
                             segmentIndex: segmentIndex + 1,
@@ -160,7 +169,7 @@
 
                 let entries = try listDirectoryWithAttributes(currentPath, options: options)
                 for entry in entries {
-                    let nextPath = appendPath(currentPath, entry.name)
+                    let nextPath = appending(entry.name, to: currentPath)
                     if isTraversableDirectory(
                         isDirectory: entry.isDirectory,
                         isReparsePoint: entry.isReparsePoint,
@@ -332,22 +341,12 @@
         )
 
         private static func listDirectoryWithAttributes(
-            _ path: Swift.String,
+            _ path: Path,
             options: Options
         ) throws(Error) -> [DirectoryEntry] {
-            let directory: Path
-            do throws(Path.Error) {
-                directory = try Path(validating: windowsPath(path))
-            } catch {
-                if options.onError == .skip {
-                    return []
-                }
-                throw .notFound(path: path)
-            }
-
             let opened: Microsoft.Windows.`32`.Kernel.File.Find.First
             do throws(Microsoft.Windows.`32`.Kernel.File.Find.Error) {
-                opened = try Microsoft.Windows.`32`.Kernel.File.Find.first(in: directory)
+                opened = try Microsoft.Windows.`32`.Kernel.File.Find.first(in: path)
             } catch {
                 if options.onError == .skip {
                     return []
@@ -372,14 +371,6 @@
             return entries
         }
 
-        private static func pathExists(_ path: Swift.String) -> Bool {
-            do throws(Path.Error) {
-                return Microsoft.Windows.`32`.Kernel.File.exists(path: try Path(validating: windowsPath(path)))
-            } catch {
-                return false
-            }
-        }
-
         private static func isTraversableDirectory(
             isDirectory: Bool,
             isReparsePoint: Bool,
@@ -390,31 +381,17 @@
             return true
         }
 
-        private static func appendPath(
-            _ base: Swift.String,
-            _ component: Swift.String
-        ) -> Swift.String {
-            if base.hasSuffix("/") || base.hasSuffix("\\") {
-                return base + component
-            }
-            return base + "/" + component
+        private static func appending(_ component: Swift.String, to base: Path) -> Path {
+            let separator: Path.Char = 0x5C
+            let units = Array(component.utf16)
+            let suffix = Path(units.span)
+            let ends = base.string.hasSuffix("\\")
+            return Path.joining(base.view, separator: ends ? nil : separator, suffix.view)
         }
 
-        private static func windowsPath(_ path: Swift.String) -> Swift.String {
-            if path.hasPrefix("\\\\?\\") {
-                return path
-            }
-            if path.hasPrefix("//") {
-                return "\\\\" + path.dropFirst(2).replacing("/", with: "\\")
-            }
-            return path.replacing("/", with: "\\")
-        }
-
-        private static func posixPath(_ path: Swift.String) -> Swift.String {
-            if path.hasPrefix("\\\\?\\") {
-                return path
-            }
-            return path.replacing("\\", with: "/")
+        private static func posix(_ path: Path) -> Swift.String {
+            let text = path.string
+            return text.hasPrefix("\\\\?\\") ? text : text.replacing("\\", with: "/")
         }
     }
 
@@ -422,8 +399,9 @@
 
         private static func mapFindError(
             _ error: Microsoft.Windows.`32`.Kernel.File.Find.Error,
-            path: Swift.String
+            path: Path
         ) -> Glob.Error {
+            let path = posix(path)
             switch error {
             case .accessDenied:
                 return .accessDenied(path: path)
