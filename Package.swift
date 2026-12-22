@@ -89,7 +89,6 @@ let package = Package(
         .target(
             name: "Windows Kernel File",
             dependencies: [
-                .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
                 .target(name: "Windows"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Path", package: "path"),
