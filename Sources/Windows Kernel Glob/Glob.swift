@@ -129,7 +129,7 @@
             case .literal(let bytes):
                 let name = Swift.String(decoding: bytes, as: UTF8.self)
                 let nextPath = appending(name, to: currentPath)
-                if !bytes.contains(0), Microsoft.Windows.`32`.Kernel.File.exists(path: nextPath) {
+                if !bytes.contains(0), Microsoft.Windows32.Kernel.File.exists(path: nextPath) {
                     try matchSegments(
                         segments,
                         segmentIndex: segmentIndex + 1,
@@ -344,9 +344,9 @@
             _ path: Path,
             options: Options
         ) throws(Error) -> [DirectoryEntry] {
-            let opened: Microsoft.Windows.`32`.Kernel.File.Find.First
-            do throws(Microsoft.Windows.`32`.Kernel.File.Find.Error) {
-                opened = try Microsoft.Windows.`32`.Kernel.File.Find.first(in: path)
+            let opened: Microsoft.Windows32.Kernel.File.Find.First
+            do throws(Microsoft.Windows32.Kernel.File.Find.Error) {
+                opened = try Microsoft.Windows32.Kernel.File.Find.first(in: path)
             } catch {
                 if options.onError == .skip {
                     return []
@@ -398,7 +398,7 @@
     extension Glob {
 
         private static func mapFindError(
-            _ error: Microsoft.Windows.`32`.Kernel.File.Find.Error,
+            _ error: Microsoft.Windows32.Kernel.File.Find.Error,
             path: Path
         ) -> Glob.Error {
             let path = posix(path)

@@ -3,7 +3,7 @@
 
     extension Windows.Kernel {
 
-        public typealias Descriptor = Microsoft.Windows.`32`.Kernel.Descriptor
+        public typealias Descriptor = Microsoft.Windows32.Kernel.Descriptor
     }
 
 #endif

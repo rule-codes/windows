@@ -7,7 +7,7 @@
 
     extension Windows.Kernel.Group {
 
-        public typealias ID = Microsoft.Windows.`32`.Kernel.Group.ID
+        public typealias ID = Microsoft.Windows32.Kernel.Group.ID
     }
 
 #endif

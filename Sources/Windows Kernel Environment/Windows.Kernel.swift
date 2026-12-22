@@ -2,7 +2,7 @@
 
     extension Windows.Kernel {
 
-        public typealias Environment = Microsoft.Windows.`32`.Kernel.Environment
+        public typealias Environment = Microsoft.Windows32.Kernel.Environment
     }
 
 #endif

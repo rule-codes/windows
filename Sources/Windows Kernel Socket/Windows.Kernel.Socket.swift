@@ -10,7 +10,7 @@
 
     extension Windows.Kernel.Socket {
 
-        public typealias Descriptor = Microsoft.Windows.`32`.Kernel.Socket.Descriptor
+        public typealias Descriptor = Microsoft.Windows32.Kernel.Socket.Descriptor
     }
 
 #endif
@@ -23,7 +23,7 @@
         public static func accept(
             _ socket: borrowing Descriptor
         ) throws(Error) -> Descriptor {
-            try Microsoft.Windows.`32`.Kernel.Socket.accept(socket)
+            try Microsoft.Windows32.Kernel.Socket.accept(socket)
         }
     }
 #endif
@@ -33,7 +33,7 @@
 
     extension Windows.Kernel.Socket {
 
-        public typealias Address = Microsoft.Windows.`32`.Kernel.Socket.Address
+        public typealias Address = Microsoft.Windows32.Kernel.Socket.Address
     }
 #endif
 
@@ -46,7 +46,7 @@
             _ socket: borrowing Descriptor,
             address: Address.Storage
         ) throws(Error) {
-            try Microsoft.Windows.`32`.Kernel.Socket.bind(socket, address: address)
+            try Microsoft.Windows32.Kernel.Socket.bind(socket, address: address)
         }
     }
 #endif
@@ -56,7 +56,7 @@
 
     extension Windows.Kernel.Socket {
 
-        public typealias Connect = Microsoft.Windows.`32`.Kernel.Socket.Connect
+        public typealias Connect = Microsoft.Windows32.Kernel.Socket.Connect
     }
 #endif
 
@@ -65,7 +65,7 @@
 
     extension Windows.Kernel.Socket {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.Socket.Error
+        public typealias Error = Microsoft.Windows32.Kernel.Socket.Error
     }
 #endif
 
@@ -74,7 +74,7 @@
 
     extension Windows.Kernel.Socket {
 
-        public typealias Family = Microsoft.Windows.`32`.Kernel.Socket.Family
+        public typealias Family = Microsoft.Windows32.Kernel.Socket.Family
     }
 #endif
 
@@ -83,7 +83,7 @@
 
     extension Windows.Kernel.Socket {
 
-        public typealias OptionLevel = Microsoft.Windows.`32`.Kernel.Socket.OptionLevel
+        public typealias OptionLevel = Microsoft.Windows32.Kernel.Socket.OptionLevel
     }
 #endif
 
@@ -92,7 +92,7 @@
 
     extension Windows.Kernel.Socket {
 
-        public typealias OptionName = Microsoft.Windows.`32`.Kernel.Socket.OptionName
+        public typealias OptionName = Microsoft.Windows32.Kernel.Socket.OptionName
     }
 #endif
 
@@ -106,7 +106,7 @@
             into span: inout Span<UInt8>.Mutable,
             flags: ReceiveOptions = .none
         ) throws(Error) -> (count: Cardinal, address: Address.Storage) {
-            try Microsoft.Windows.`32`.Kernel.Socket.receive(socket, into: &span, flags: flags)
+            try Microsoft.Windows32.Kernel.Socket.receive(socket, into: &span, flags: flags)
         }
     }
 #endif
@@ -116,7 +116,7 @@
 
     extension Windows.Kernel.Socket {
 
-        public typealias ReceiveOptions = Microsoft.Windows.`32`.Kernel.Socket.ReceiveOptions
+        public typealias ReceiveOptions = Microsoft.Windows32.Kernel.Socket.ReceiveOptions
     }
 #endif
 
@@ -132,7 +132,7 @@
             to address: Address.Storage,
             flags: SendOptions = .none
         ) throws(Error) -> Cardinal {
-            try Microsoft.Windows.`32`.Kernel.Socket.send(socket, from: span, to: address, flags: flags)
+            try Microsoft.Windows32.Kernel.Socket.send(socket, from: span, to: address, flags: flags)
         }
 
         @_disfavoredOverload
@@ -143,7 +143,7 @@
             to address: Address.Storage,
             flags: SendOptions = .none
         ) throws(Error) -> Int {
-            let count = try Microsoft.Windows.`32`.Kernel.Socket.send(socket, from: span, to: address, flags: flags)
+            let count = try Microsoft.Windows32.Kernel.Socket.send(socket, from: span, to: address, flags: flags)
             return Int(count.rawValue)
         }
     }
@@ -154,6 +154,6 @@
 
     extension Windows.Kernel.Socket {
 
-        public typealias SendOptions = Microsoft.Windows.`32`.Kernel.Socket.SendOptions
+        public typealias SendOptions = Microsoft.Windows32.Kernel.Socket.SendOptions
     }
 #endif

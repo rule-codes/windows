@@ -7,16 +7,16 @@
 
     extension Windows.Kernel.File.Flush {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.File.Flush.Error
+        public typealias Error = Microsoft.Windows32.Kernel.File.Flush.Error
     }
 
     extension Windows.Kernel.File.Flush {
 
         @inlinable
         public static func flush(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Flush.Error) {
-            try Microsoft.Windows.`32`.Kernel.File.Flush.flush(descriptor)
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor
+        ) throws(Microsoft.Windows32.Kernel.File.Flush.Error) {
+            try Microsoft.Windows32.Kernel.File.Flush.flush(descriptor)
         }
     }
 
@@ -25,7 +25,7 @@
         @inlinable
         public static func directory(
             path: borrowing Path.Borrowed
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Flush.Error) {
+        ) throws(Microsoft.Windows32.Kernel.File.Flush.Error) {
             _ = path
         }
     }

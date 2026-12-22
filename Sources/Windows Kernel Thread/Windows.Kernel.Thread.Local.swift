@@ -7,11 +7,11 @@
         @safe
         public final class Local<Payload: AnyObject>: Sendable {
             @usableFromInline
-            let _slot: Microsoft.Windows.`32`.Kernel.Thread.Index
+            let _slot: Microsoft.Windows32.Kernel.Thread.Index
 
             @inlinable
             public init() throws(Windows.Kernel.Thread.Error) {
-                _slot = try Microsoft.Windows.`32`.Kernel.Thread.Index()
+                _slot = try Microsoft.Windows32.Kernel.Thread.Index()
             }
         }
     }

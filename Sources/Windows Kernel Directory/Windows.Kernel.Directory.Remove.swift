@@ -7,7 +7,7 @@
 
     extension Windows.Kernel.Directory.Remove {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.Directory.Remove.Error
+        public typealias Error = Microsoft.Windows32.Kernel.Directory.Remove.Error
     }
 
     extension Windows.Kernel.Directory.Remove {
@@ -15,8 +15,8 @@
         @inlinable
         public static func remove(
             _ path: borrowing Path.Borrowed
-        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Remove.Error) {
-            try Microsoft.Windows.`32`.Kernel.Directory.Remove.remove(path)
+        ) throws(Microsoft.Windows32.Kernel.Directory.Remove.Error) {
+            try Microsoft.Windows32.Kernel.Directory.Remove.remove(path)
         }
     }
 

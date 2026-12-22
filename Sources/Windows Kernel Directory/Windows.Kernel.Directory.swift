@@ -7,7 +7,7 @@
 
     extension Windows.Kernel.Directory {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.Directory.Error
+        public typealias Error = Microsoft.Windows32.Kernel.Directory.Error
     }
 
     extension Windows.Kernel.Directory {
@@ -16,26 +16,26 @@
         @inlinable
         public static func open(
             at path: UnsafePointer<Path.Char>
-        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Error) -> Microsoft.Windows.`32`.Kernel.Directory.Stream {
-            try unsafe Microsoft.Windows.`32`.Kernel.Directory.open(at: path)
+        ) throws(Microsoft.Windows32.Kernel.Directory.Error) -> Microsoft.Windows32.Kernel.Directory.Stream {
+            try unsafe Microsoft.Windows32.Kernel.Directory.open(at: path)
         }
 
         @inlinable
         public static func open(
             at path: borrowing Path.Borrowed
-        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Error) -> Microsoft.Windows.`32`.Kernel.Directory.Stream {
-            try Microsoft.Windows.`32`.Kernel.Directory.open(at: path)
+        ) throws(Microsoft.Windows32.Kernel.Directory.Error) -> Microsoft.Windows32.Kernel.Directory.Stream {
+            try Microsoft.Windows32.Kernel.Directory.open(at: path)
         }
     }
 
     extension Windows.Kernel.Directory {
 
-        public typealias Entry = Microsoft.Windows.`32`.Kernel.Directory.Entry
+        public typealias Entry = Microsoft.Windows32.Kernel.Directory.Entry
     }
 
     extension Windows.Kernel.Directory {
 
-        public typealias Stream = Microsoft.Windows.`32`.Kernel.Directory.Stream
+        public typealias Stream = Microsoft.Windows32.Kernel.Directory.Stream
     }
 
 #endif

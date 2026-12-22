@@ -9,7 +9,7 @@
 
     extension Windows.Kernel.File.Copy {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.File.Copy.Error
+        public typealias Error = Microsoft.Windows32.Kernel.File.Copy.Error
     }
 
     extension Windows.Kernel.File.Copy {
@@ -35,7 +35,7 @@
 
             try unsafe source.withUnsafePointer { sourcePointer throws(Windows.Kernel.File.Copy.Error) in
                 try unsafe destination.withUnsafePointer { destinationPointer throws(Windows.Kernel.File.Copy.Error) in
-                    try unsafe Microsoft.Windows.`32`.Kernel.File.Copy.copy(
+                    try unsafe Microsoft.Windows32.Kernel.File.Copy.copy(
                         from: sourcePointer,
                         to: destinationPointer,
                         existing: .kept

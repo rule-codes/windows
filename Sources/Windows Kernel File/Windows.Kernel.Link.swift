@@ -7,7 +7,7 @@
 
     extension Windows.Kernel.Link {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.Link.Error
+        public typealias Error = Microsoft.Windows32.Kernel.Link.Error
     }
 
     extension Windows.Kernel.Link {
@@ -16,14 +16,14 @@
         public static func create(
             at linkPath: borrowing Path.Borrowed,
             to existingPath: borrowing Path.Borrowed
-        ) throws(Microsoft.Windows.`32`.Kernel.Link.Error) {
-            try Microsoft.Windows.`32`.Kernel.Link.create(at: linkPath, to: existingPath)
+        ) throws(Microsoft.Windows32.Kernel.Link.Error) {
+            try Microsoft.Windows32.Kernel.Link.create(at: linkPath, to: existingPath)
         }
     }
 
     extension Windows.Kernel.Link {
 
-        public typealias Count = Microsoft.Windows.`32`.Kernel.Link.Count
+        public typealias Count = Microsoft.Windows32.Kernel.Link.Count
     }
 
 #endif

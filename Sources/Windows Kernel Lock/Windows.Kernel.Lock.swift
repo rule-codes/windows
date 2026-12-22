@@ -9,15 +9,15 @@
 
     extension Windows.Kernel.Lock {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.Lock.Error
+        public typealias Error = Microsoft.Windows32.Kernel.Lock.Error
 
-        public typealias Range = Microsoft.Windows.`32`.Kernel.Lock.Range
+        public typealias Range = Microsoft.Windows32.Kernel.Lock.Range
 
-        public typealias Kind = Microsoft.Windows.`32`.Kernel.Lock.Kind
+        public typealias Kind = Microsoft.Windows32.Kernel.Lock.Kind
 
-        public typealias Acquire = Microsoft.Windows.`32`.Kernel.Lock.Acquire
+        public typealias Acquire = Microsoft.Windows32.Kernel.Lock.Acquire
 
-        public typealias Token = Microsoft.Windows.`32`.Kernel.Lock.Token
+        public typealias Token = Microsoft.Windows32.Kernel.Lock.Token
     }
 
     extension Windows.Kernel.Lock {
@@ -27,14 +27,14 @@
             range: Range,
             kind: Kind
         ) throws(Error) {
-            try Microsoft.Windows.`32`.Kernel.Lock.lock(descriptor, range: range, kind: kind)
+            try Microsoft.Windows32.Kernel.Lock.lock(descriptor, range: range, kind: kind)
         }
 
         public static func unlock(
             _ descriptor: borrowing Windows.Kernel.Descriptor,
             range: Range
         ) throws(Error) {
-            try Microsoft.Windows.`32`.Kernel.Lock.unlock(descriptor, range: range)
+            try Microsoft.Windows32.Kernel.Lock.unlock(descriptor, range: range)
         }
     }
 

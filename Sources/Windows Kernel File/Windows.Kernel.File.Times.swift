@@ -7,7 +7,7 @@
 
     extension Windows.Kernel.File.Times {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.File.Times.Error
+        public typealias Error = Microsoft.Windows32.Kernel.File.Times.Error
     }
 
     extension Windows.Kernel.File.Times {
@@ -18,8 +18,8 @@
             modification modificationTime: Time::Time.Instant,
             at path: borrowing Path.Borrowed,
             symbolicLink: Windows.Kernel.Link.Symbolic.Following = .followed
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Times.Error) {
-            try Microsoft.Windows.`32`.Kernel.File.Times.set(
+        ) throws(Microsoft.Windows32.Kernel.File.Times.Error) {
+            try Microsoft.Windows32.Kernel.File.Times.set(
                 access: accessTime,
                 modification: modificationTime,
                 at: path,
@@ -31,9 +31,9 @@
         public static func set(
             access accessTime: Time::Time.Instant,
             modification modificationTime: Time::Time.Instant,
-            on descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Times.Error) {
-            try Microsoft.Windows.`32`.Kernel.File.Times.set(
+            on descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor
+        ) throws(Microsoft.Windows32.Kernel.File.Times.Error) {
+            try Microsoft.Windows32.Kernel.File.Times.set(
                 access: accessTime,
                 modification: modificationTime,
                 on: descriptor

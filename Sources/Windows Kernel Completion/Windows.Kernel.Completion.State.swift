@@ -12,7 +12,7 @@
 
         @safe
         package final class State {
-            private let port: Microsoft.Windows.`32`.Kernel.Descriptor
+            private let port: Microsoft.Windows32.Kernel.Descriptor
             private let capacity: Int
             private let overlapped: UnsafeMutablePointer<Port.Overlapped>
             private let batch: UnsafeMutableBufferPointer<Port.Entry>
@@ -52,14 +52,14 @@
 
     extension Windows.Kernel.Completion.State {
 
-        typealias Port = Microsoft.Windows.`32`.Kernel.IO.Completion.Port
-        typealias Socket = Microsoft.Windows.`32`.Kernel.Socket
+        typealias Port = Microsoft.Windows32.Kernel.IO.Completion.Port
+        typealias Socket = Microsoft.Windows32.Kernel.Socket
 
         func signal() -> @Sendable () -> Void {
             unsafe Port.wakeup(port)
         }
 
-        func attach(_ file: borrowing Microsoft.Windows.`32`.Kernel.Descriptor) throws(Windows.Kernel.Completion.Error) {
+        func attach(_ file: borrowing Microsoft.Windows32.Kernel.Descriptor) throws(Windows.Kernel.Completion.Error) {
             do throws(Port.Error) {
                 try Port.associate(port, handle: file, key: .zero)
             } catch {
@@ -104,7 +104,7 @@
 
         func submit(
             _ submission: Windows.Kernel.Completion.Submission,
-            file: borrowing Microsoft.Windows.`32`.Kernel.Descriptor
+            file: borrowing Microsoft.Windows32.Kernel.Descriptor
         ) throws(Windows.Kernel.Completion.Error) {
             switch submission.opcode {
             case .read(let address, let length, let offset):

@@ -7,12 +7,12 @@
 
     extension Windows.Kernel.IO {
 
-        public typealias Blocking = Microsoft.Windows.`32`.Kernel.IO.Blocking
+        public typealias Blocking = Microsoft.Windows32.Kernel.IO.Blocking
     }
 
     extension Windows.Kernel.IO {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.IO.Error
+        public typealias Error = Microsoft.Windows32.Kernel.IO.Error
     }
 
 #endif

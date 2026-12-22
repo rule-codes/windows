@@ -8,11 +8,11 @@
 
     extension Windows.Kernel.File.Clone {
 
-        public typealias Behavior = Microsoft.Windows.`32`.Kernel.File.Clone.Behavior
+        public typealias Behavior = Microsoft.Windows32.Kernel.File.Clone.Behavior
 
-        public typealias Result = Microsoft.Windows.`32`.Kernel.File.Clone.Result
+        public typealias Result = Microsoft.Windows32.Kernel.File.Clone.Result
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.File.Clone.Error
+        public typealias Error = Microsoft.Windows32.Kernel.File.Clone.Error
     }
 
     extension Windows.Kernel.File.Clone {
@@ -27,8 +27,8 @@
                 throw .notSupported
 
             case .reflinkOrCopy, .copyOnly:
-                do throws(Microsoft.Windows.`32`.Kernel.File.Clone.Error.Syscall) {
-                    try Microsoft.Windows.`32`.Kernel.File.Copy.file(source: source, destination: destination)
+                do throws(Microsoft.Windows32.Kernel.File.Clone.Error.Syscall) {
+                    try Microsoft.Windows32.Kernel.File.Copy.file(source: source, destination: destination)
                 } catch {
                     throw Windows.Kernel.File.Clone.Error(from: error)
                 }

@@ -7,7 +7,7 @@
 
     extension Windows.Kernel.File.Move {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.File.Move.Error
+        public typealias Error = Microsoft.Windows32.Kernel.File.Move.Error
     }
 
     extension Windows.Kernel.File.Move {
@@ -16,8 +16,8 @@
         public static func move(
             from oldPath: borrowing Path.Borrowed,
             to newPath: borrowing Path.Borrowed
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
-            try Microsoft.Windows.`32`.Kernel.File.Move.move(from: oldPath, to: newPath)
+        ) throws(Microsoft.Windows32.Kernel.File.Move.Error) {
+            try Microsoft.Windows32.Kernel.File.Move.move(from: oldPath, to: newPath)
         }
 
         @unsafe
@@ -25,8 +25,8 @@
         public static func move(
             from oldPath: UnsafePointer<Path.Char>,
             to newPath: UnsafePointer<Path.Char>
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Move.Error) {
-            try unsafe Microsoft.Windows.`32`.Kernel.File.Move.move(from: oldPath, to: newPath, options: .replaceExisting)
+        ) throws(Microsoft.Windows32.Kernel.File.Move.Error) {
+            try unsafe Microsoft.Windows32.Kernel.File.Move.move(from: oldPath, to: newPath, options: .replaceExisting)
         }
     }
 

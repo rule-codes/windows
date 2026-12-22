@@ -12,11 +12,11 @@
 
                 assertSame(
                     Windows.Kernel.File.Seek.Error.self,
-                    Microsoft.Windows.`32`.Kernel.File.Seek.Error.self
+                    Microsoft.Windows32.Kernel.File.Seek.Error.self
                 )
                 assertSame(
                     Windows.Kernel.File.Seek.Whence.self,
-                    Microsoft.Windows.`32`.Kernel.File.Seek.Whence.self
+                    Microsoft.Windows32.Kernel.File.Seek.Whence.self
                 )
             }
         }

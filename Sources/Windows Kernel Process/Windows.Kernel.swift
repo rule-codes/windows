@@ -4,6 +4,6 @@
 
     extension Windows.Kernel {
 
-        public typealias Process = Microsoft.Windows.`32`.Kernel.Process
+        public typealias Process = Microsoft.Windows32.Kernel.Process
     }
 #endif

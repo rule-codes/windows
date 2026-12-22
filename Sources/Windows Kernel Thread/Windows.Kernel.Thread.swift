@@ -12,21 +12,21 @@
 
     extension Windows.Kernel.Thread {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.Thread.Error
+        public typealias Error = Microsoft.Windows32.Kernel.Thread.Error
 
-        public typealias Handle = Microsoft.Windows.`32`.Kernel.Thread.Handle
+        public typealias Handle = Microsoft.Windows32.Kernel.Thread.Handle
 
-        public typealias ID = Microsoft.Windows.`32`.Kernel.Thread.ID
+        public typealias ID = Microsoft.Windows32.Kernel.Thread.ID
 
-        public typealias Mutex = Microsoft.Windows.`32`.Kernel.Thread.Mutex
+        public typealias Mutex = Microsoft.Windows32.Kernel.Thread.Mutex
 
-        public typealias Condition = Microsoft.Windows.`32`.Kernel.Thread.Condition
+        public typealias Condition = Microsoft.Windows32.Kernel.Thread.Condition
 
-        public typealias Priority = Microsoft.Windows.`32`.Kernel.Thread.Priority
+        public typealias Priority = Microsoft.Windows32.Kernel.Thread.Priority
 
-        public typealias Description = Microsoft.Windows.`32`.Kernel.Thread.Description
+        public typealias Description = Microsoft.Windows32.Kernel.Thread.Description
 
-        public typealias Affinity = Microsoft.Windows.`32`.Kernel.Thread.Affinity
+        public typealias Affinity = Microsoft.Windows32.Kernel.Thread.Affinity
 
         public typealias Count = Tagged<Windows.Kernel.Thread, Cardinal>
     }
@@ -35,19 +35,19 @@
 
         @inlinable
         public static func sleep(_ duration: Swift.Duration) {
-            Microsoft.Windows.`32`.Kernel.Thread.sleep(duration)
+            Microsoft.Windows32.Kernel.Thread.sleep(duration)
         }
 
         @inlinable
         public static func create(
             _ body: @escaping @Sendable () -> Void
         ) throws(Windows.Kernel.Thread.Error) -> Windows.Kernel.Thread.Handle {
-            try Microsoft.Windows.`32`.Kernel.Thread.create(body)
+            try Microsoft.Windows32.Kernel.Thread.create(body)
         }
 
         @inlinable
         public static func yield() {
-            Microsoft.Windows.`32`.Kernel.Thread.yield()
+            Microsoft.Windows32.Kernel.Thread.yield()
         }
     }
 

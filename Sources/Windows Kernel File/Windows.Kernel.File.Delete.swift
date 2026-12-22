@@ -7,7 +7,7 @@
 
     extension Windows.Kernel.File.Delete {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.File.Delete.Error
+        public typealias Error = Microsoft.Windows32.Kernel.File.Delete.Error
     }
 
     extension Windows.Kernel.File.Delete {
@@ -15,8 +15,8 @@
         @inlinable
         public static func delete(
             _ path: borrowing Path.Borrowed
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Delete.Error) {
-            try Microsoft.Windows.`32`.Kernel.File.Delete.delete(path)
+        ) throws(Microsoft.Windows32.Kernel.File.Delete.Error) {
+            try Microsoft.Windows32.Kernel.File.Delete.delete(path)
         }
     }
 

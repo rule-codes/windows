@@ -8,7 +8,7 @@
             _ bytes: inout MutableRawSpan
         ) throws(Error) {
             try bytes.withUnsafeMutableBytes { (buffer: UnsafeMutableRawBufferPointer) throws(Error) in
-                try unsafe Microsoft.Windows.`32`.Kernel.Random.bCryptGenRandom(buffer)
+                try unsafe Microsoft.Windows32.Kernel.Random.bCryptGenRandom(buffer)
             }
         }
     }

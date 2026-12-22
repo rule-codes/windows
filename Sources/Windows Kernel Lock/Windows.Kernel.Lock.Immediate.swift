@@ -14,7 +14,7 @@
             range: Windows.Kernel.Lock.Range,
             kind: Windows.Kernel.Lock.Kind
         ) throws(Windows.Kernel.Lock.Error) {
-            try Microsoft.Windows.`32`.Kernel.Lock.Immediate.lock(descriptor, range: range, kind: kind)
+            try Microsoft.Windows32.Kernel.Lock.Immediate.lock(descriptor, range: range, kind: kind)
         }
     }
 

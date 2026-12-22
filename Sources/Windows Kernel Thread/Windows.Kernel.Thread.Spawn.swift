@@ -30,9 +30,9 @@
             let priority = options.priority
             let size = options.stack.map { Memory.Address.Count(UInt($0.size)) }
             guard name != nil || priority != nil else {
-                return try Microsoft.Windows.`32`.Kernel.Thread.create(stack: size, body)
+                return try Microsoft.Windows32.Kernel.Thread.create(stack: size, body)
             }
-            return try Microsoft.Windows.`32`.Kernel.Thread.create(stack: size) {
+            return try Microsoft.Windows32.Kernel.Thread.create(stack: size) {
                 do throws(Windows.Kernel.Thread.Error) {
                     if let name {
                         try Windows.Kernel.Thread.Description.set(name)

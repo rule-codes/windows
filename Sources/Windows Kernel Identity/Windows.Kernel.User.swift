@@ -7,7 +7,7 @@
 
     extension Windows.Kernel.User {
 
-        public typealias ID = Microsoft.Windows.`32`.Kernel.User.ID
+        public typealias ID = Microsoft.Windows32.Kernel.User.ID
     }
 
 #endif

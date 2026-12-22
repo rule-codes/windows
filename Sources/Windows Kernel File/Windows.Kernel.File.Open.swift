@@ -7,22 +7,22 @@
 
     extension Windows.Kernel.File.Open {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.File.Open.Error
+        public typealias Error = Microsoft.Windows32.Kernel.File.Open.Error
 
-        public typealias Mode = Microsoft.Windows.`32`.Kernel.File.Open.Mode
+        public typealias Mode = Microsoft.Windows32.Kernel.File.Open.Mode
 
-        public typealias Options = Microsoft.Windows.`32`.Kernel.File.Open.Options
+        public typealias Options = Microsoft.Windows32.Kernel.File.Open.Options
     }
 
     extension Windows.Kernel.File.Open {
 
         public static func open(
             path: borrowing Path.Borrowed,
-            mode: Microsoft.Windows.`32`.Kernel.File.Open.Mode,
-            permissions: Microsoft.Windows.`32`.Kernel.File.Permissions,
-            options: Microsoft.Windows.`32`.Kernel.File.Open.Options
-        ) throws(Microsoft.Windows.`32`.Kernel.File.Open.Error) -> Microsoft.Windows.`32`.Kernel.Descriptor {
-            try Microsoft.Windows.`32`.Kernel.File.Open.open(
+            mode: Microsoft.Windows32.Kernel.File.Open.Mode,
+            permissions: Microsoft.Windows32.Kernel.File.Permissions,
+            options: Microsoft.Windows32.Kernel.File.Open.Options
+        ) throws(Microsoft.Windows32.Kernel.File.Open.Error) -> Microsoft.Windows32.Kernel.Descriptor {
+            try Microsoft.Windows32.Kernel.File.Open.open(
                 path: path,
                 mode: mode,
                 permissions: permissions,

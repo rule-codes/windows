@@ -7,12 +7,12 @@ extension Windows {
 
     extension Windows.Kernel {
 
-        public typealias Permission = Microsoft.Windows.`32`.Kernel.Permission
+        public typealias Permission = Microsoft.Windows32.Kernel.Permission
     }
 
     extension Windows.Kernel {
 
-        public typealias Storage = Microsoft.Windows.`32`.Kernel.Storage
+        public typealias Storage = Microsoft.Windows32.Kernel.Storage
     }
 
 #endif

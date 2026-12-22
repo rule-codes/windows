@@ -12,13 +12,13 @@
         public static func local(
             _ socket: borrowing Windows.Kernel.Socket.Descriptor
         ) throws(Windows.Kernel.Socket.Error) -> Windows.Kernel.Socket.Address.Storage {
-            try Microsoft.Windows.`32`.Kernel.Socket.localAddress(socket)
+            try Microsoft.Windows32.Kernel.Socket.localAddress(socket)
         }
 
         public static func peer(
             _ socket: borrowing Windows.Kernel.Socket.Descriptor
         ) throws(Windows.Kernel.Socket.Error) -> Windows.Kernel.Socket.Address.Storage {
-            try Microsoft.Windows.`32`.Kernel.Socket.peerAddress(socket)
+            try Microsoft.Windows32.Kernel.Socket.peerAddress(socket)
         }
     }
 #endif

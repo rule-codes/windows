@@ -2,12 +2,12 @@
 
     extension Windows.Kernel {
 
-        public typealias Device = Microsoft.Windows.`32`.Kernel.Device
+        public typealias Device = Microsoft.Windows32.Kernel.Device
     }
 
     extension Windows.Kernel {
 
-        public typealias Inode = Microsoft.Windows.`32`.Kernel.Inode
+        public typealias Inode = Microsoft.Windows32.Kernel.Inode
     }
 
 #endif

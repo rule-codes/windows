@@ -7,7 +7,7 @@
 
     extension Windows.Kernel.IO.Read {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.IO.Read.Error
+        public typealias Error = Microsoft.Windows32.Kernel.IO.Read.Error
     }
 
     extension Windows.Kernel.IO.Read {
@@ -15,28 +15,28 @@
         @inlinable
         @unsafe
         public static func read(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer
-        ) throws(Microsoft.Windows.`32`.Kernel.IO.Read.Error) -> Cardinal {
-            unsafe try Microsoft.Windows.`32`.Kernel.IO.Read.read(descriptor, into: buffer)
+        ) throws(Microsoft.Windows32.Kernel.IO.Read.Error) -> Cardinal {
+            unsafe try Microsoft.Windows32.Kernel.IO.Read.read(descriptor, into: buffer)
         }
 
         @inlinable
         @unsafe
         public static func pread(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer,
-            at offset: Microsoft.Windows.`32`.Kernel.File.Offset
-        ) throws(Microsoft.Windows.`32`.Kernel.IO.Read.Error) -> Cardinal {
-            unsafe try Microsoft.Windows.`32`.Kernel.IO.Read.pread(descriptor, into: buffer, at: offset)
+            at offset: Microsoft.Windows32.Kernel.File.Offset
+        ) throws(Microsoft.Windows32.Kernel.IO.Read.Error) -> Cardinal {
+            unsafe try Microsoft.Windows32.Kernel.IO.Read.pread(descriptor, into: buffer, at: offset)
         }
 
         @inlinable
         @unsafe
         public static func all(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer
-        ) throws(Microsoft.Windows.`32`.Kernel.IO.Read.Error) -> Cardinal {
+        ) throws(Microsoft.Windows32.Kernel.IO.Read.Error) -> Cardinal {
             var totalRead = 0
             while totalRead < buffer.count {
                 let remaining = unsafe UnsafeMutableRawBufferPointer(rebasing: buffer[totalRead...])
@@ -54,31 +54,31 @@
 
         @inlinable
         public static func read(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into output: inout Span<Byte>.Output
-        ) throws(Microsoft.Windows.`32`.Kernel.IO.Read.Error) -> Cardinal {
-            try Microsoft.Windows.`32`.Kernel.IO.Read.read(descriptor, into: &output)
+        ) throws(Microsoft.Windows32.Kernel.IO.Read.Error) -> Cardinal {
+            try Microsoft.Windows32.Kernel.IO.Read.read(descriptor, into: &output)
         }
 
         @inlinable
         public static func read(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into span: inout Span<Byte>.Mutable
-        ) throws(Microsoft.Windows.`32`.Kernel.IO.Read.Error) -> Cardinal {
+        ) throws(Microsoft.Windows32.Kernel.IO.Read.Error) -> Cardinal {
             try span.withUnsafeMutableBytes {
-                (buffer: UnsafeMutableRawBufferPointer) throws(Microsoft.Windows.`32`.Kernel.IO.Read.Error) -> Cardinal in
+                (buffer: UnsafeMutableRawBufferPointer) throws(Microsoft.Windows32.Kernel.IO.Read.Error) -> Cardinal in
                 unsafe try read(descriptor, into: buffer)
             }
         }
 
         @inlinable
         public static func pread(
-            _ descriptor: borrowing Microsoft.Windows.`32`.Kernel.Descriptor,
+            _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into span: inout Span<Byte>.Mutable,
-            at offset: Microsoft.Windows.`32`.Kernel.File.Offset
-        ) throws(Microsoft.Windows.`32`.Kernel.IO.Read.Error) -> Cardinal {
+            at offset: Microsoft.Windows32.Kernel.File.Offset
+        ) throws(Microsoft.Windows32.Kernel.IO.Read.Error) -> Cardinal {
             try span.withUnsafeMutableBytes {
-                (buffer: UnsafeMutableRawBufferPointer) throws(Microsoft.Windows.`32`.Kernel.IO.Read.Error) -> Cardinal in
+                (buffer: UnsafeMutableRawBufferPointer) throws(Microsoft.Windows32.Kernel.IO.Read.Error) -> Cardinal in
                 unsafe try pread(descriptor, into: buffer, at: offset)
             }
         }

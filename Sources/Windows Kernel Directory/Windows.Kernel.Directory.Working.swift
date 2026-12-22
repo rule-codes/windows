@@ -7,7 +7,7 @@
 
     extension Windows.Kernel.Directory.Working {
 
-        public typealias Error = Microsoft.Windows.`32`.Kernel.Directory.Working.Error
+        public typealias Error = Microsoft.Windows32.Kernel.Directory.Working.Error
     }
 
     extension Windows.Kernel.Directory.Working {
@@ -16,27 +16,27 @@
         @unsafe
         public static func current(
             into buffer: UnsafeMutableBufferPointer<Path.Char>
-        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) -> Cardinal {
-            try unsafe Microsoft.Windows.`32`.Kernel.Directory.Working.current(into: buffer)
+        ) throws(Microsoft.Windows32.Kernel.Directory.Working.Error) -> Cardinal {
+            try unsafe Microsoft.Windows32.Kernel.Directory.Working.current(into: buffer)
         }
 
         @inlinable
         public static func current<R: ~Copyable>(
             bytes body: (Swift.Span<Path.Char>) -> R
-        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) -> R {
-            try Microsoft.Windows.`32`.Kernel.Directory.Working.withCurrentBytes(body)
+        ) throws(Microsoft.Windows32.Kernel.Directory.Working.Error) -> R {
+            try Microsoft.Windows32.Kernel.Directory.Working.withCurrentBytes(body)
         }
 
         @inlinable
         public static func current<R: ~Copyable>(
             string body: (borrowing String::String.Borrowed) -> R
-        ) throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) -> R {
-            try Microsoft.Windows.`32`.Kernel.Directory.Working.withCurrent(body)
+        ) throws(Microsoft.Windows32.Kernel.Directory.Working.Error) -> R {
+            try Microsoft.Windows32.Kernel.Directory.Working.withCurrent(body)
         }
 
         @inlinable
-        public static func current() throws(Microsoft.Windows.`32`.Kernel.Directory.Working.Error) -> String::String {
-            try Microsoft.Windows.`32`.Kernel.Directory.Working.current()
+        public static func current() throws(Microsoft.Windows32.Kernel.Directory.Working.Error) -> String::String {
+            try Microsoft.Windows32.Kernel.Directory.Working.current()
         }
     }
 
