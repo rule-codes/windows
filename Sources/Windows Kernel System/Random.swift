@@ -7,9 +7,7 @@
         public static func fill(
             _ bytes: inout MutableRawSpan
         ) throws(Error) {
-            try bytes.withUnsafeMutableBytes { (buffer: UnsafeMutableRawBufferPointer) throws(Error) in
-                try unsafe Microsoft.Windows32.Kernel.Random.bCryptGenRandom(buffer)
-            }
+            try Microsoft.Windows32.Kernel.Random.bCryptGenRandom(&bytes)
         }
     }
 

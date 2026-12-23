@@ -18,7 +18,10 @@
             _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             from buffer: UnsafeRawBufferPointer
         ) throws(Microsoft.Windows32.Kernel.IO.Write.Error) -> Cardinal {
-            unsafe try Microsoft.Windows32.Kernel.IO.Write.write(descriptor, from: buffer)
+            try Microsoft.Windows32.Kernel.IO.Write.write(
+                descriptor,
+                from: unsafe RawSpan(_unsafeBytes: buffer)
+            )
         }
 
         @inlinable
@@ -28,7 +31,11 @@
             from buffer: UnsafeRawBufferPointer,
             at offset: Microsoft.Windows32.Kernel.File.Offset
         ) throws(Microsoft.Windows32.Kernel.IO.Write.Error) -> Cardinal {
-            unsafe try Microsoft.Windows32.Kernel.IO.Write.pwrite(descriptor, from: buffer, at: offset)
+            try Microsoft.Windows32.Kernel.IO.Write.pwrite(
+                descriptor,
+                from: unsafe RawSpan(_unsafeBytes: buffer),
+                at: offset
+            )
         }
 
         @inlinable

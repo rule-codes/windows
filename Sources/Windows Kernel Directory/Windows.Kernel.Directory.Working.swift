@@ -17,7 +17,8 @@
         public static func current(
             into buffer: UnsafeMutableBufferPointer<Path.Char>
         ) throws(Microsoft.Windows32.Kernel.Directory.Working.Error) -> Cardinal {
-            try unsafe Microsoft.Windows32.Kernel.Directory.Working.current(into: buffer)
+            var units = unsafe MutableSpan(_unsafeElements: buffer)
+            return try Microsoft.Windows32.Kernel.Directory.Working.current(into: &units)
         }
 
         @inlinable

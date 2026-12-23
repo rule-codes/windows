@@ -18,7 +18,8 @@
             _ descriptor: borrowing Microsoft.Windows32.Kernel.Descriptor,
             into buffer: UnsafeMutableRawBufferPointer
         ) throws(Microsoft.Windows32.Kernel.IO.Read.Error) -> Cardinal {
-            unsafe try Microsoft.Windows32.Kernel.IO.Read.read(descriptor, into: buffer)
+            var bytes = unsafe MutableRawSpan(_unsafeBytes: buffer)
+            return try Microsoft.Windows32.Kernel.IO.Read.read(descriptor, into: &bytes)
         }
 
         @inlinable
@@ -28,7 +29,8 @@
             into buffer: UnsafeMutableRawBufferPointer,
             at offset: Microsoft.Windows32.Kernel.File.Offset
         ) throws(Microsoft.Windows32.Kernel.IO.Read.Error) -> Cardinal {
-            unsafe try Microsoft.Windows32.Kernel.IO.Read.pread(descriptor, into: buffer, at: offset)
+            var bytes = unsafe MutableRawSpan(_unsafeBytes: buffer)
+            return try Microsoft.Windows32.Kernel.IO.Read.pread(descriptor, into: &bytes, at: offset)
         }
 
         @inlinable
