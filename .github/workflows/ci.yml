@@ -27,7 +27,7 @@ jobs:
     uses: rule-codes/.github/.github/workflows/swift-ci.yml@main
 
   # Every source of this package is inside #if os(Windows), so the Linux job above compiles nothing. This job builds
-  # and tests it on Windows, with the setup of rule's Windows build (rule-codes/rule, release.yml).
+  # and tests it on Windows, with the setup of rule's Windows build (rule-codes/rule, release-windows.yml).
   windows:
     if: ${{ !github.event.repository.private }}
     name: Build · Windows
