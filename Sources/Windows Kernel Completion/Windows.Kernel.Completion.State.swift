@@ -118,7 +118,13 @@
                 do throws(Port.Error) {
                     _ = try unsafe Port.read(file, into: buffer, overlapped: pointer)
                 } catch {
-                    fail(slot, submission.token, Self.code(error))
+                    let code = Self.code(error)
+                    if code == .win32(Self.endOfFile) {
+                        free.append(slot)
+                        complete(submission.token, Windows.Kernel.Completion.Event.Result(bytes: 0))
+                    } else {
+                        fail(slot, submission.token, code)
+                    }
                     return
                 }
                 begin(slot, Record(token: submission.token, cancel: unsafe Port.Cancel.pending(file, overlapped: pointer), step: .transfer))
@@ -390,6 +396,9 @@
                 if case .accept(let accepting) = record.step {
                     _ = accepting.socket.take()
                 }
+                if case .transfer = record.step, error.code == .win32(Self.endOfFile) {
+                    return Windows.Kernel.Completion.Event.Result(bytes: 0)
+                }
                 return Windows.Kernel.Completion.Event.Result(failure: error.code)
             }
             switch record.step {
@@ -421,6 +430,8 @@
     }
 
     extension Windows.Kernel.Completion.State {
+
+        static let endOfFile: UInt32 = 38
 
         static let notFound: UInt32 = 1168
 
