@@ -159,7 +159,7 @@
         ) throws(Windows.Kernel.Completion.Error) {
             let handle = Socket.Overlapped.Handle(socket)
             switch submission.opcode {
-            case .receive(let address, let length):
+            case .receive(let address, let length, let flags):
                 let slot = try claim()
                 let pointer = unsafe overlapped + slot
                 let buffer = unsafe UnsafeMutableRawBufferPointer(
@@ -167,7 +167,7 @@
                     count: Self.count(length)
                 )
                 do throws(Socket.Error) {
-                    _ = try unsafe Socket.Overlapped.receive(socket, into: buffer, overlapped: pointer)
+                    _ = try unsafe Socket.Overlapped.receive(socket, into: buffer, overlapped: pointer, flags: flags)
                 } catch {
                     fail(slot, submission.token, Self.code(error))
                     return

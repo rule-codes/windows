@@ -34,7 +34,8 @@
 
             case receive(
                 address: Memory.Address,
-                length: Memory.Address.Count
+                length: Memory.Address.Count,
+                flags: Windows.Kernel.Socket.ReceiveOptions = .none
             )
 
             case cancel(target: Windows.Kernel.Completion.Token)

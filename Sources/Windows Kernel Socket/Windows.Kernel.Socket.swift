@@ -157,3 +157,18 @@
         public typealias SendOptions = Microsoft.Windows32.Kernel.Socket.SendOptions
     }
 #endif
+
+#if Socket && os(Windows)
+    public import Windows
+
+    extension Windows.Kernel.Socket {
+
+        public typealias Accept = Microsoft.Windows32.Kernel.Socket.Accept
+
+        public typealias Backlog = Microsoft.Windows32.Kernel.Socket.Backlog
+
+        public typealias Kind = Microsoft.Windows32.Kernel.Socket.Kind
+
+        public typealias Shutdown = Microsoft.Windows32.Kernel.Socket.Shutdown
+    }
+#endif
