@@ -92,6 +92,7 @@ let package = Package(
                 .target(name: "Windows"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Path", package: "path"),
+                .product(name: "String", package: "string"),
                 .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32"),
             ]
         ),
@@ -101,6 +102,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Windows"),
                 .target(name: "Windows Kernel Descriptor"),
+                .product(name: "String", package: "string"),
                 .product(name: "Microsoft Windows 32 Kernel Directory", package: "microsoft-windows-32"),
             ]
         ),

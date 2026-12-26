@@ -1,6 +1,7 @@
 #if os(Windows)
     internal import Cardinal
     public import Path
+    public import String
 
     extension Windows.Kernel.File {
 
