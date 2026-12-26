@@ -29,6 +29,8 @@
         public typealias Affinity = Microsoft.Windows32.Kernel.Thread.Affinity
 
         public typealias Count = Tagged<Windows.Kernel.Thread, Cardinal>
+
+        public typealias Pool = Microsoft.Windows32.Kernel.Thread.Pool
     }
 
     extension Windows.Kernel.Thread {
