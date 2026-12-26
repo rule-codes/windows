@@ -7,7 +7,7 @@
 
     extension Windows.Kernel {
 
-        @frozen public enum Thread: Sendable {}
+        public enum Thread: Sendable {}
     }
 
     extension Windows.Kernel.Thread {

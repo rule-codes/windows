@@ -1,4 +1,4 @@
 extension Windows.Kernel {
 
-    @frozen public enum File: Sendable {}
+    public enum File: Sendable {}
 }

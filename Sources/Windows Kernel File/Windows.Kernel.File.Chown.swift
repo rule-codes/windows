@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.File {
 
-        @frozen public enum Chown {}
+        public enum Chown {}
     }
 
     extension Windows.Kernel.File.Chown {

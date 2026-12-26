@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.File {
 
-        @frozen public enum Move {}
+        public enum Move {}
     }
 
     extension Windows.Kernel.File.Move {

@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.File {
 
-        @frozen public enum Open {}
+        public enum Open {}
     }
 
     extension Windows.Kernel.File.Open {

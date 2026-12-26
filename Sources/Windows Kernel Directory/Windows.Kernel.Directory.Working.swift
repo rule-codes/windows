@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.Directory {
 
-        @frozen public enum Working: Sendable {}
+        public enum Working: Sendable {}
     }
 
     extension Windows.Kernel.Directory.Working {

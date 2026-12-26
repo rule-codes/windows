@@ -1,1 +1,1 @@
-@frozen public enum Windows: Sendable {}
+public enum Windows: Sendable {}

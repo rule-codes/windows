@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.IO {
 
-        @frozen public enum Write {}
+        public enum Write {}
     }
 
     extension Windows.Kernel.IO.Write {

@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.File {
 
-        @frozen public enum Flush {}
+        public enum Flush {}
     }
 
     extension Windows.Kernel.File.Flush {

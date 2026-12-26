@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.File {
 
-        @frozen public enum Times {}
+        public enum Times {}
     }
 
     extension Windows.Kernel.File.Times {

@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.File {
 
-        @frozen public enum Delete {}
+        public enum Delete {}
     }
 
     extension Windows.Kernel.File.Delete {

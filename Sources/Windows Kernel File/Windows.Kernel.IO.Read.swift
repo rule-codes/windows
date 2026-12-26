@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.IO {
 
-        @frozen public enum Read {}
+        public enum Read {}
     }
 
     extension Windows.Kernel.IO.Read {

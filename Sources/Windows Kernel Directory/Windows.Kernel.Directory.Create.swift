@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.Directory {
 
-        @frozen public enum Create: Sendable {}
+        public enum Create: Sendable {}
     }
 
     extension Windows.Kernel.Directory.Create {

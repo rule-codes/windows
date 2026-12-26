@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.File {
 
-        @frozen public enum Attributes {}
+        public enum Attributes {}
     }
 
     extension Windows.Kernel.File.Attributes {

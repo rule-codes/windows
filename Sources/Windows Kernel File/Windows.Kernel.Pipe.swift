@@ -2,7 +2,7 @@
 
     extension Windows.Kernel {
 
-        @frozen public enum Pipe {}
+        public enum Pipe {}
     }
 
     extension Windows.Kernel.Pipe {

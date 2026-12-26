@@ -2,7 +2,7 @@
 
     extension Windows.Kernel {
 
-        @frozen public enum User: Sendable {}
+        public enum User: Sendable {}
     }
 
     extension Windows.Kernel.User {

@@ -2,7 +2,7 @@
 
     extension Windows.Kernel {
 
-        @frozen public enum IO {}
+        public enum IO {}
     }
 
     extension Windows.Kernel.IO {

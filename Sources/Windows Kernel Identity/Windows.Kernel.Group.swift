@@ -2,7 +2,7 @@
 
     extension Windows.Kernel {
 
-        @frozen public enum Group: Sendable {}
+        public enum Group: Sendable {}
     }
 
     extension Windows.Kernel.Group {

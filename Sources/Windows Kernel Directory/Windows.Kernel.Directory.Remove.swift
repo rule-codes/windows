@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.Directory {
 
-        @frozen public enum Remove: Sendable {}
+        public enum Remove: Sendable {}
     }
 
     extension Windows.Kernel.Directory.Remove {

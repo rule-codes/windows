@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.Link {
 
-        @frozen public enum Symbolic {}
+        public enum Symbolic {}
     }
 
     extension Windows.Kernel.Link.Symbolic {

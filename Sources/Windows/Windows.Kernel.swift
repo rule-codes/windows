@@ -1,6 +1,6 @@
 extension Windows {
 
-    @frozen public enum Kernel: Sendable {}
+    public enum Kernel: Sendable {}
 }
 
 #if os(Windows)

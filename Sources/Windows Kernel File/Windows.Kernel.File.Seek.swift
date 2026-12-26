@@ -2,7 +2,7 @@
 
     extension Windows.Kernel.File {
 
-        @frozen public enum Seek {}
+        public enum Seek {}
     }
 
     extension Windows.Kernel.File.Seek {
