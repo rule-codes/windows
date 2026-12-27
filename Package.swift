@@ -29,7 +29,6 @@ let package = Package(
     traits: [
         .trait(name: "Glob", description: "Glob pattern matching over the file system (Windows Kernel Glob)"),
         .trait(name: "Socket", description: "Sockets, whose byte counts are a Cardinal, and their completion port (Windows Kernel Socket, Windows Kernel Completion)"),
-        .trait(name: "Random", description: "Random.fill from the system generator (Windows Kernel System)"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
@@ -53,10 +52,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/memory", branch: "main"),
         .package(url: "https://github.com/rule-codes/ownership", branch: "main"),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
-        .package(
-            url: "https://github.com/rule-codes/random",
-            branch: "main"
-        ),
         .package(
             url: "https://github.com/rule-codes/error",
             branch: "main"
@@ -180,8 +175,7 @@ let package = Package(
             name: "Windows Kernel System",
             dependencies: [
                 .target(name: "Windows"),
-                .product(name: "Random", package: "random", condition: .when(traits: ["Random"])),
-                .product(name: "Microsoft Windows 32 Kernel System", package: "microsoft-windows-32", condition: .when(traits: ["Random"])),
+                .product(name: "Microsoft Windows 32 Kernel System", package: "microsoft-windows-32"),
             ]
         ),
 
