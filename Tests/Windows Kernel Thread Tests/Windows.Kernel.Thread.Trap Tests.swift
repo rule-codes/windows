@@ -1,6 +1,7 @@
 #if os(Windows)
     import Cardinal
     import Testing
+    import Windows
     import Windows_Kernel_Thread
 
     @Suite

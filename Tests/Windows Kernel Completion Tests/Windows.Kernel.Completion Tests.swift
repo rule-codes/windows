@@ -8,6 +8,7 @@
     import Standard_Library_Extensions_Test_Support
     import Tagged
     import Testing
+    import Windows
     import Windows_Kernel_Completion
     import Windows_Kernel_File
     import Windows_Kernel_Socket

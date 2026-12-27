@@ -215,6 +215,7 @@ let package = Package(
         .testTarget(
             name: "Windows Kernel Completion Tests",
             dependencies: [
+                .target(name: "Windows"),
                 .target(name: "Windows Kernel Completion"),
                 .target(name: "Windows Kernel File"),
                 .target(name: "Windows Kernel Socket"),
@@ -232,6 +233,7 @@ let package = Package(
         .testTarget(
             name: "Windows Kernel Thread Tests",
             dependencies: [
+                .target(name: "Windows"),
                 .target(name: "Windows Kernel Thread"),
                 .product(name: "Cardinal", package: "cardinal"),
             ]

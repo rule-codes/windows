@@ -1,6 +1,7 @@
 #if Socket && os(Windows)
     import Error
     import Testing
+    import Windows
     import Windows_Kernel_Completion
 
     @Suite
