@@ -25,14 +25,10 @@
                 return unsafe Unmanaged<Payload>.fromOpaque(opaque).takeUnretainedValue()
             }
             set {
-                if let oldOpaque = unsafe _slot.value {
-                    unsafe Unmanaged<Payload>.fromOpaque(oldOpaque).release()
-                }
-                if let newValue {
-                    let retained = unsafe Unmanaged.passRetained(newValue).toOpaque()
-                    unsafe _slot.value = retained
-                } else {
-                    unsafe _slot.value = nil
+                let old = unsafe _slot.value
+                unsafe _slot.value = newValue.map { unsafe Unmanaged.passRetained($0).toOpaque() }
+                if let old = unsafe old {
+                    unsafe Unmanaged<Payload>.fromOpaque(old).release()
                 }
             }
         }

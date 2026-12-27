@@ -32,8 +32,7 @@
                 var results: [Swift.String] = []
                 try matchSegments(
                     pattern.segments,
-                    segmentIndex: 0,
-                    currentPath: root,
+                    root: root,
                     options: options
                 ) { results.append($0) }
                 results.sort()
@@ -43,8 +42,7 @@
             } else {
                 try matchSegments(
                     pattern.segments,
-                    segmentIndex: 0,
-                    currentPath: root,
+                    root: root,
                     options: options,
                     body: body
                 )
@@ -111,81 +109,51 @@
 
         private static func matchSegments(
             _ segments: [Segment],
-            segmentIndex: Int,
-            currentPath: Path,
-            depth: Int = 0,
+            root: Path,
             options: Options,
             body: (Swift.String) -> Void
         ) throws(Error) {
-            if let limit = options.depth, depth > Int(clamping: limit) {
-                return
-            }
-            guard segmentIndex < segments.count else {
-                body(posix(currentPath))
-                return
-            }
-            let segment = segments[segmentIndex]
-            switch segment {
-            case .literal(let bytes):
-                let name = Swift.String(decoding: bytes, as: UTF8.self)
-                let nextPath = appending(name, to: currentPath)
-                if !bytes.contains(0), Microsoft.Windows32.Kernel.File.exists(path: nextPath) {
-                    try matchSegments(
-                        segments,
-                        segmentIndex: segmentIndex + 1,
-                        currentPath: nextPath,
-                        depth: depth,
-                        options: options,
-                        body: body
-                    )
-                }
-
-            case .pattern(let atoms):
-                let entries = try listDirectoryWithAttributes(currentPath, options: options)
-                for entry in entries {
-                    if matchAtoms(atoms, against: entry.name, options: options) {
-                        let nextPath = appending(entry.name, to: currentPath)
-                        try matchSegments(
-                            segments,
-                            segmentIndex: segmentIndex + 1,
-                            currentPath: nextPath,
-                            depth: depth,
-                            options: options,
-                            body: body
-                        )
+            var steps: [Step] = [.match(segment: 0, path: root, depth: 0)]
+            while let step = steps.popLast() {
+                switch step {
+                case .match(let index, let path, let depth):
+                    guard index < segments.count else {
+                        body(posix(path))
+                        continue
                     }
-                }
+                    switch segments[index] {
+                    case .literal(let bytes):
+                        if bytes.contains(0) { continue }
+                        let next = appending(Swift.String(decoding: bytes, as: UTF8.self), to: path)
+                        if Microsoft.Windows32.Kernel.File.exists(path: next) {
+                            steps.append(.match(segment: index + 1, path: next, depth: depth))
+                        }
 
-            case .doubleStar:
+                    case .pattern(let atoms):
+                        for entry in try listDirectoryWithAttributes(path, options: options).reversed()
+                        where matchAtoms(atoms, against: entry.name, options: options) {
+                            steps.append(.match(segment: index + 1, path: appending(entry.name, to: path), depth: depth))
+                        }
 
-                try matchSegments(
-                    segments,
-                    segmentIndex: segmentIndex + 1,
-                    currentPath: currentPath,
-                    depth: depth,
-                    options: options,
-                    body: body
-                )
+                    case .doubleStar:
+                        if index + 1 < segments.count, segments[index + 1] == .doubleStar {
+                            steps.append(.match(segment: index + 1, path: path, depth: depth))
+                        } else {
+                            steps.append(.descend(segment: index, path: path, depth: depth))
+                            steps.append(.match(segment: index + 1, path: path, depth: depth))
+                        }
+                    }
 
-                let entries = try listDirectoryWithAttributes(currentPath, options: options)
-                for entry in entries {
-                    let nextPath = appending(entry.name, to: currentPath)
-                    if isTraversableDirectory(
+                case .descend(let index, let path, let depth):
+                    let entries = try listDirectoryWithAttributes(path, options: options)
+                    if let limit = options.depth, depth >= Int(clamping: limit) { continue }
+                    for entry in entries.reversed()
+                    where isTraversableDirectory(
                         isDirectory: entry.isDirectory,
                         isReparsePoint: entry.isReparsePoint,
                         followSymlinks: options.followSymlinks
-                    ) {
-                        if shouldSkipDotfile(entry.name, forDoubleStar: true, options: options) {
-                            continue
-                        }
-                        try matchSegments(
-                            segments,
-                            segmentIndex: segmentIndex,
-                            currentPath: nextPath,
-                            depth: depth + 1,
-                            options: options,
-                            body: body
-                        )
+                    ) && !shouldSkipDotfile(entry.name, forDoubleStar: true, options: options) {
+                        steps.append(.match(segment: index, path: appending(entry.name, to: path), depth: depth + 1))
                     }
                 }
             }
@@ -217,89 +185,68 @@
                     }
                 }
             }
-            let scalars = Self.scalars(of: name)
-            return matchAtomsRecursive(
-                atoms,
-                atomIndex: 0,
-                scalars: scalars,
-                scalarIndex: 0,
-                options: options
-            )
+            return matches(atoms, Self.scalars(of: name), options: options)
         }
 
         private static func scalars(of name: Swift.String) -> [Unicode.Scalar] {
             Array(name.unicodeScalars)
         }
 
-        private static func matchAtomsRecursive(
+        private static func matches(
             _ atoms: [Atom],
-            atomIndex: Int,
-            scalars: [Unicode.Scalar],
-            scalarIndex: Int,
+            _ scalars: [Unicode.Scalar],
             options: Options
         ) -> Bool {
-            if atomIndex >= atoms.count {
-                return scalarIndex >= scalars.count
-            }
-            let atom = atoms[atomIndex]
-            switch atom {
-            case .literal(let bytes):
-                let literalString = Swift.String(decoding: bytes, as: UTF8.self)
-                let literalScalars = Self.scalars(of: literalString)
-                for (i, literal) in literalScalars.enumerated() {
-                    let idx = scalarIndex + i
-                    guard idx < scalars.count else { return false }
-                    if options.caseInsensitive {
-                        let a = foldCase(scalars[idx])
-                        let b = foldCase(literal)
-                        if a != b { return false }
-                    } else {
-                        if scalars[idx] != literal { return false }
+            var atom = 0
+            var scalar = 0
+            var star: (atom: Int, scalar: Int)?
+            while true {
+                if atom < atoms.count {
+                    if case .star = atoms[atom] {
+                        atom += 1
+                        star = (atom, scalar)
+                        continue
                     }
+                    if let count = length(of: atoms[atom], at: scalar, in: scalars, options: options) {
+                        atom += 1
+                        scalar += count
+                        continue
+                    }
+                } else if scalar == scalars.count {
+                    return true
                 }
-                return matchAtomsRecursive(
-                    atoms,
-                    atomIndex: atomIndex + 1,
-                    scalars: scalars,
-                    scalarIndex: scalarIndex + literalScalars.count,
-                    options: options
-                )
+                guard let last = star, last.scalar < scalars.count else { return false }
+                atom = last.atom
+                scalar = last.scalar + 1
+                star = (atom, scalar)
+            }
+        }
+
+        private static func length(
+            of atom: Atom,
+            at start: Int,
+            in scalars: [Unicode.Scalar],
+            options: Options
+        ) -> Int? {
+            let rest = scalars[start...]
+            switch atom {
+            case .star:
+                return 0
 
             case .question:
-                guard scalarIndex < scalars.count else { return false }
-                return matchAtomsRecursive(
-                    atoms,
-                    atomIndex: atomIndex + 1,
-                    scalars: scalars,
-                    scalarIndex: scalarIndex + 1,
-                    options: options
-                )
+                return rest.isEmpty ? nil : 1
 
-            case .star:
-                return (scalarIndex...scalars.count).contains { split in
-                    matchAtomsRecursive(
-                        atoms,
-                        atomIndex: atomIndex + 1,
-                        scalars: scalars,
-                        scalarIndex: split,
-                        options: options
-                    )
-                }
+            case .literal(let bytes):
+                let literal = Self.scalars(of: Swift.String(decoding: bytes, as: UTF8.self))
+                let matched =
+                    options.caseInsensitive
+                    ? rest.starts(with: literal) { foldCase($0) == foldCase($1) }
+                    : rest.starts(with: literal)
+                return matched ? literal.count : nil
 
             case .scalar(let scalarClass):
-                guard scalarIndex < scalars.count else { return false }
-                let scalar = scalars[scalarIndex]
-                let testScalar = options.caseInsensitive ? foldCase(scalar) : scalar
-                if scalarClass.matches(testScalar) {
-                    return matchAtomsRecursive(
-                        atoms,
-                        atomIndex: atomIndex + 1,
-                        scalars: scalars,
-                        scalarIndex: scalarIndex + 1,
-                        options: options
-                    )
-                }
-                return false
+                guard let first = rest.first else { return nil }
+                return scalarClass.matches(options.caseInsensitive ? foldCase(first) : first) ? 1 : nil
             }
         }
 

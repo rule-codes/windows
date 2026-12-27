@@ -15,7 +15,7 @@
             private let port: Microsoft.Windows32.Kernel.Descriptor
             private let capacity: Int
             private let overlapped: UnsafeMutablePointer<Port.Overlapped>
-            private let batch: UnsafeMutableBufferPointer<Port.Entry>
+            private var batch: UnsafeMutableBufferPointer<Port.Entry>?
 
             private var records: [Record?]
             private var free: [Int]
@@ -28,6 +28,9 @@
             private(set) var entries: UInt64 = 0
 
             init(capacity: Int) throws(Windows.Kernel.Completion.Error) {
+                guard (1...Self.limit).contains(capacity) else {
+                    throw .platform(.win32(Self.invalidParameter))
+                }
                 do throws(Port.Error) {
                     self.port = try Port.create(threads: 1)
                 } catch {
@@ -36,16 +39,16 @@
                 self.capacity = capacity
                 unsafe self.overlapped = .allocate(capacity: capacity)
                 unsafe self.overlapped.initialize(repeating: Port.Overlapped(), count: capacity)
-                unsafe self.batch = .allocate(capacity: min(capacity, 64))
-                unsafe self.batch.initialize(repeating: Port.Entry())
+                unsafe self.batch = Self.batch(of: min(capacity, 64))
                 self.records = Array(repeating: nil, count: capacity)
                 self.free = Array((0..<capacity).reversed())
             }
 
             deinit {
+                if !leaked { teardown() }
+                unsafe batch?.deallocate()
                 guard !leaked else { return }
                 unsafe overlapped.deallocate()
-                unsafe batch.deallocate()
             }
         }
     }
@@ -108,13 +111,15 @@
         ) throws(Windows.Kernel.Completion.Error) {
             switch submission.opcode {
             case .read(let address, let length, let offset):
+                let start = unsafe UnsafeMutableRawPointer(address)
+                guard let count = unsafe Self.count(length, at: start) else {
+                    refuse(submission.token)
+                    return
+                }
                 let slot = try claim()
                 let pointer = unsafe overlapped + slot
                 unsafe pointer.pointee.offset = offset.underlying
-                let buffer = unsafe UnsafeMutableRawBufferPointer(
-                    start: UnsafeMutableRawPointer(address),
-                    count: Self.count(length)
-                )
+                let buffer = unsafe UnsafeMutableRawBufferPointer(start: start, count: count)
                 do throws(Port.Error) {
                     _ = try unsafe Port.read(file, into: buffer, overlapped: pointer)
                 } catch {
@@ -130,13 +135,15 @@
                 begin(slot, Record(token: submission.token, cancel: unsafe Port.Cancel.pending(file, overlapped: pointer), step: .transfer))
 
             case .write(let address, let length, let offset):
+                let start = unsafe UnsafeRawPointer(address)
+                guard let count = unsafe Self.count(length, at: start) else {
+                    refuse(submission.token)
+                    return
+                }
                 let slot = try claim()
                 let pointer = unsafe overlapped + slot
                 unsafe pointer.pointee.offset = offset.underlying
-                let buffer = unsafe UnsafeRawBufferPointer(
-                    start: UnsafeRawPointer(address),
-                    count: Self.count(length)
-                )
+                let buffer = unsafe UnsafeRawBufferPointer(start: start, count: count)
                 do throws(Port.Error) {
                     _ = try unsafe Port.write(file, from: buffer, overlapped: pointer)
                 } catch {
@@ -160,12 +167,14 @@
             let handle = Socket.Overlapped.Handle(socket)
             switch submission.opcode {
             case .receive(let address, let length, let flags):
+                let start = unsafe UnsafeMutableRawPointer(address)
+                guard let count = unsafe Self.count(length, at: start) else {
+                    refuse(submission.token)
+                    return
+                }
                 let slot = try claim()
                 let pointer = unsafe overlapped + slot
-                let buffer = unsafe UnsafeMutableRawBufferPointer(
-                    start: UnsafeMutableRawPointer(address),
-                    count: Self.count(length)
-                )
+                let buffer = unsafe UnsafeMutableRawBufferPointer(start: start, count: count)
                 do throws(Socket.Error) {
                     _ = try unsafe Socket.Overlapped.receive(socket, into: buffer, overlapped: pointer, flags: flags)
                 } catch {
@@ -175,12 +184,14 @@
                 begin(slot, Record(token: submission.token, cancel: unsafe Socket.Overlapped.cancel(handle, overlapped: pointer), step: .transfer))
 
             case .send(let address, let length):
+                let start = unsafe UnsafeRawPointer(address)
+                guard let count = unsafe Self.count(length, at: start) else {
+                    refuse(submission.token)
+                    return
+                }
                 let slot = try claim()
                 let pointer = unsafe overlapped + slot
-                let buffer = unsafe UnsafeRawBufferPointer(
-                    start: UnsafeRawPointer(address),
-                    count: Self.count(length)
-                )
+                let buffer = unsafe UnsafeRawBufferPointer(start: start, count: count)
                 do throws(Socket.Error) {
                     _ = try unsafe Socket.Overlapped.send(socket, from: buffer, overlapped: pointer)
                 } catch {
@@ -297,6 +308,9 @@
                 }
             }
             leaked = records.contains(where: { $0 != nil })
+            for case .accept(let accepting)? in records.map({ $0?.step }) {
+                _ = unsafe Unmanaged.passRetained(accepting)
+            }
             ready.removeAll()
             taken.removeAll()
         }
@@ -327,6 +341,10 @@
         private func fail(_ slot: Int, _ token: Windows.Kernel.Completion.Token, _ code: Error::Error.Code) {
             free.append(slot)
             complete(token, Windows.Kernel.Completion.Event.Result(failure: code))
+        }
+
+        private func refuse(_ token: Windows.Kernel.Completion.Token) {
+            complete(token, Windows.Kernel.Completion.Event.Result(failure: .win32(Self.invalidParameter)))
         }
 
         private func complete(_ token: Windows.Kernel.Completion.Token, _ result: Windows.Kernel.Completion.Event.Result) {
@@ -361,6 +379,12 @@
             _ visitor: (Windows.Kernel.Completion.Event) -> Void
         ) throws(Windows.Kernel.Completion.Error) {
             entries += 1
+            let batch = unsafe self.batch ?? Self.batch(of: min(capacity, 64))
+            unsafe self.batch = nil
+            defer {
+                if let spare = unsafe self.batch { unsafe spare.deallocate() }
+                unsafe self.batch = batch
+            }
             let count: Cardinal
             do throws(Port.Error) {
                 count = try unsafe Port.Dequeue.batch(port, entries: batch, timeout: timeout)
@@ -385,6 +409,12 @@
                 tally.delivered += 1
                 visitor(event)
             }
+        }
+
+        private static func batch(of count: Int) -> UnsafeMutableBufferPointer<Port.Entry> {
+            let batch = UnsafeMutableBufferPointer<Port.Entry>.allocate(capacity: count)
+            unsafe batch.initialize(repeating: Port.Entry())
+            return unsafe batch
         }
 
         private func finish(
@@ -431,7 +461,11 @@
 
     extension Windows.Kernel.Completion.State {
 
+        static let limit = 1 << 20
+
         static let endOfFile: UInt32 = 38
+
+        static let invalidParameter: UInt32 = 87
 
         static let notFound: UInt32 = 1168
 
@@ -439,9 +473,9 @@
 
         static let infinite: UInt32 = 0xFFFF_FFFF
 
-        static func count(_ length: Memory.Address.Count) -> Int {
-            let bytes = UInt(length.underlying)
-            precondition(bytes <= UInt(Int32.max), "A completion moves at most Int32.max bytes: \(bytes)")
+        static func count(_ length: Memory.Address.Count, at start: UnsafeRawPointer?) -> Int? {
+            guard let bytes = Int32(exactly: UInt(length.underlying)) else { return nil }
+            guard unsafe start != nil || bytes == 0 else { return nil }
             return Int(bytes)
         }
 
@@ -469,13 +503,13 @@
 
         static func milliseconds(until deadline: Clock.Continuous.Deadline) -> UInt32 {
             guard let instant = deadline.instant else { return infinite }
-            let remaining = instant.offset - Clock.Continuous.now.offset
-            guard remaining > .zero else { return 0 }
+            let now = Clock.Continuous.now.offset
+            guard instant.offset > now else { return 0 }
+            let remaining = instant.offset - now
+            guard remaining < .milliseconds(Int64(infinite - 1)) else { return infinite - 1 }
             let (seconds, attoseconds) = remaining.components
-            let whole = seconds.multipliedReportingOverflow(by: 1000)
-            guard !whole.overflow else { return infinite - 1 }
-            let total = whole.partialValue + (attoseconds + 999_999_999_999_999) / 1_000_000_000_000_000
-            return UInt32(clamping: min(total, Int64(infinite - 1)))
+            let total = seconds * 1000 + (attoseconds + 999_999_999_999_999) / 1_000_000_000_000_000
+            return UInt32(clamping: total)
         }
     }
 #endif

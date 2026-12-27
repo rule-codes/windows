@@ -468,6 +468,34 @@
 
     extension Glob.Test.`Edge Case` {
         @Test
+        func `A pattern of many stars matches as one star does`() throws {
+            try Glob.Test.withTemporaryDirectory { dir, dirString in
+                Glob.Test.createTestFiles(in: dirString)
+
+                let pattern = try Glob.Pattern(String(repeating: "*", count: 200_000) + ".txt")
+                let results = try Glob.match(pattern: pattern, in: dir)
+
+                #expect(results == [dirString + "/file1.txt", dirString + "/file2.txt"])
+            }
+        }
+
+        @Test
+        func `A pattern of many double stars gives each file once`() throws {
+            try Glob.Test.withTemporaryDirectory { dir, dirString in
+                Glob.Test.createTestFiles(in: dirString)
+
+                let pattern = try Glob.Pattern(String(repeating: "**/", count: 100_000) + "*.md")
+                let results = try Glob.match(pattern: pattern, in: dir)
+
+                #expect(
+                    results == [
+                        dirString + "/docs/guide.md", dirString + "/docs/readme.md", dirString + "/file3.md",
+                    ]
+                )
+            }
+        }
+
+        @Test
         func `Match empty pattern`() throws {
             try Glob.Test.withTemporaryDirectory { dir, _ in
                 let pattern = try Glob.Pattern("")

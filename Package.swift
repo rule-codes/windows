@@ -213,6 +213,31 @@ let package = Package(
         ),
 
         .testTarget(
+            name: "Windows Kernel Completion Tests",
+            dependencies: [
+                .target(name: "Windows Kernel Completion"),
+                .target(name: "Windows Kernel File"),
+                .target(name: "Windows Kernel Socket"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Socket"])),
+                .product(name: "Clock", package: "clock", condition: .when(traits: ["Socket"])),
+                .product(name: "Error", package: "error"),
+                .product(name: "Memory", package: "memory", condition: .when(traits: ["Socket"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Socket"])),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Socket"])),
+                .product(name: "Microsoft Windows 32 Kernel Clock", package: "microsoft-windows-32", condition: .when(traits: ["Socket"])),
+                .product(name: "Microsoft Windows 32 Kernel Socket", package: "microsoft-windows-32", condition: .when(traits: ["Socket"])),
+            ]
+        ),
+
+        .testTarget(
+            name: "Windows Kernel Thread Tests",
+            dependencies: [
+                .target(name: "Windows Kernel Thread"),
+                .product(name: "Cardinal", package: "cardinal"),
+            ]
+        ),
+
+        .testTarget(
             name: "Windows Kernel Glob Tests",
             dependencies: [
                 .target(name: "Windows Kernel Glob"),

@@ -90,7 +90,6 @@
         }
 
         public static func port(capacity: Cardinal = 256) throws(Error) -> Windows.Kernel.Completion {
-            precondition(capacity > .zero, "A completion has room for at least one operation")
             let state = try State(capacity: Int(clamping: capacity))
             return Windows.Kernel.Completion(
                 state: state,
