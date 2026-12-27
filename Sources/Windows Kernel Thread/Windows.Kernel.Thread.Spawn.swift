@@ -68,7 +68,7 @@
             let token = cell.token()
 
             return try self(options) {
-                let v = token.take()
+                guard let v = token.take() else { return }
                 body(v)
             }
         }
