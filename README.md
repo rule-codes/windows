@@ -19,7 +19,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Windows Kernel Thread", package: "windows")`
 - `.product(name: "Windows Kernel Completion", package: "windows")`
 - `.product(name: "Windows Kernel Environment", package: "windows")`
-- `.product(name: "Windows Kernel System", package: "windows")`
 - `.product(name: "Windows Kernel Glob", package: "windows")`, which needs `traits: ["Glob"]` on the `.package` line
 - `.product(name: "Windows Kernel Identity", package: "windows")`
 
@@ -35,7 +34,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Windows Kernel Thread` (library)
 - `Windows Kernel Completion` (library)
 - `Windows Kernel Environment` (library)
-- `Windows Kernel System` (library)
 - `Windows Kernel Glob` (library)
 - `Windows Kernel Identity` (library)
 

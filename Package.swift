@@ -22,7 +22,6 @@ let package = Package(
         .library(name: "Windows Kernel Thread", targets: ["Windows Kernel Thread"]),
         .library(name: "Windows Kernel Completion", targets: ["Windows Kernel Completion"]),
         .library(name: "Windows Kernel Environment", targets: ["Windows Kernel Environment"]),
-        .library(name: "Windows Kernel System", targets: ["Windows Kernel System"]),
         .library(name: "Windows Kernel Glob", targets: ["Windows Kernel Glob"]),
         .library(name: "Windows Kernel Identity", targets: ["Windows Kernel Identity"]),
     ],
@@ -170,14 +169,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Windows"),
                 .product(name: "Microsoft Windows 32 Kernel Environment", package: "microsoft-windows-32"),
-            ]
-        ),
-
-        .target(
-            name: "Windows Kernel System",
-            dependencies: [
-                .target(name: "Windows"),
-                .product(name: "Microsoft Windows 32 Kernel System", package: "microsoft-windows-32"),
             ]
         ),
 
