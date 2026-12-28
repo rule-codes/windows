@@ -125,7 +125,7 @@
                     }
                     switch segments[index] {
                     case .literal(let bytes):
-                        if bytes.contains(0) { continue }
+                        if bytes.contains(ASCII.Code.nul.byte) { continue }
                         let next = appending(Swift.String(decoding: bytes, as: UTF8.self), to: path)
                         if Microsoft.Windows32.Kernel.File.exists(path: next) {
                             steps.append(.match(segment: index + 1, path: next, depth: depth))
