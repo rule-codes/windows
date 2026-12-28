@@ -46,6 +46,8 @@ let package = Package(
             branch: "main",
             traits: ["Parser"]
         ),
+        .package(url: "https://github.com/rule-codes/ascii", branch: "main"),
+        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/clock", branch: "main"),
         .package(url: "https://github.com/rule-codes/cpu", branch: "main"),
@@ -182,6 +184,8 @@ let package = Package(
         .target(
             name: "Windows Kernel Glob",
             dependencies: [
+                .product(name: "ASCII", package: "ascii", condition: .when(traits: ["Glob"])),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Glob"])),
                 .product(name: "String", package: "string", condition: .when(traits: ["Glob"])),
                 .target(name: "Windows"),
                 .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32", condition: .when(traits: ["Glob"])),

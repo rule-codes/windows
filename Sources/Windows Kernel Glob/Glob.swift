@@ -1,5 +1,7 @@
 #if Glob && os(Windows)
 
+    internal import ASCII
+    internal import Byte
     public import Glob
     public import Path
     public import String
@@ -177,7 +179,7 @@
                         return false
                     }
                     switch first {
-                    case .literal(let bytes) where !bytes.isEmpty && bytes[0] == 0x2E:
+                    case .literal(let bytes) where bytes.first == ASCII.Code.period.byte:
                         break
 
                     default:
